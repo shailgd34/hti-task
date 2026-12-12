@@ -21,7 +21,7 @@ export function FooterAx() {
   };
 
   return (
-    <footer className="overflow-x-clip bg-[#F8FAFC] pt-14 pb-10 text-[#131225]">
+    <footer className="overflow-x-clip bg-[#FAFAFA] pt-14 pb-10 text-[#111111]">
       <ContainerV2>
         {/* Top Multi-Column Open Layout matching Axnix Footer Entrance */}
         <AxReveal direction="up" distance={36}>
@@ -34,19 +34,19 @@ export function FooterAx() {
               aria-label="HTI One Home"
             >
               <HtiOneMarkV2 theme="light" size={30} />
-              <span className="text-[18px] font-medium tracking-[-0.02em] text-[#131225]">
+              <span className="text-[18px] font-medium tracking-[-0.02em] text-[#111111]">
                 HTI One
               </span>
             </Link>
 
-            <p className="mt-3 max-w-[290px] text-[14px] leading-[21px] text-[#52525B]">
+            <p className="mt-3 max-w-[290px] text-[14px] leading-[21px] text-[#525252]">
               Five connected products for hiring, business calling, customer conversations, campaigns and customer management.
             </p>
           </div>
 
           {/* Middle Left: Products */}
           <div className="md:col-span-2">
-            <div className="text-[14px] font-medium text-[#131225]">
+            <div className="text-[14px] font-medium text-[#111111]">
               Products
             </div>
             <ul className="mt-4 space-y-2.5">
@@ -54,7 +54,7 @@ export function FooterAx() {
                 <li key={product.id}>
                   <a
                     href={`#${product.id}`}
-                    className="inline-flex min-h-[32px] items-center text-[14px] text-[#52525B] transition-colors hover:text-[#131225]"
+                    className="inline-flex min-h-[32px] items-center text-[14px] text-[#525252] transition-colors hover:text-[#111111]"
                   >
                     {product.name}
                   </a>
@@ -65,14 +65,14 @@ export function FooterAx() {
 
           {/* Middle Right: Platform Links */}
           <div className="md:col-span-2">
-            <div className="text-[14px] font-medium text-[#131225]">
+            <div className="text-[14px] font-medium text-[#111111]">
               Platform &amp; Solutions
             </div>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a
                   href="#about"
-                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#52525B] transition-colors hover:text-[#131225]"
+                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#525252] transition-colors hover:text-[#111111]"
                 >
                   Why HTI One
                 </a>
@@ -80,7 +80,7 @@ export function FooterAx() {
               <li>
                 <a
                   href="#solutions"
-                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#52525B] transition-colors hover:text-[#131225]"
+                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#525252] transition-colors hover:text-[#111111]"
                 >
                   Who it&apos;s for
                 </a>
@@ -88,7 +88,7 @@ export function FooterAx() {
               <li>
                 <a
                   href="#how-it-works"
-                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#52525B] transition-colors hover:text-[#131225]"
+                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#525252] transition-colors hover:text-[#111111]"
                 >
                   Getting started
                 </a>
@@ -96,7 +96,7 @@ export function FooterAx() {
               <li>
                 <a
                   href="#pricing"
-                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#52525B] transition-colors hover:text-[#131225]"
+                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#525252] transition-colors hover:text-[#111111]"
                 >
                   Pricing
                 </a>
@@ -104,7 +104,7 @@ export function FooterAx() {
               <li>
                 <a
                   href="#faq"
-                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#52525B] transition-colors hover:text-[#131225]"
+                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#525252] transition-colors hover:text-[#111111]"
                 >
                   FAQs
                 </a>
@@ -113,7 +113,7 @@ export function FooterAx() {
                 <button
                   type="button"
                   onClick={() => openModal("book-demo")}
-                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#52525B] transition-colors hover:text-[#131225] cursor-pointer"
+                  className="inline-flex min-h-[32px] items-center text-[14px] text-[#525252] transition-colors hover:text-[#111111] cursor-pointer"
                 >
                   Book a demo
                 </button>
@@ -123,10 +123,10 @@ export function FooterAx() {
 
           {/* Right: Email Walkthrough / Updates Capture */}
           <div className="md:col-span-4">
-            <div className="text-[15px] font-medium tracking-[-0.01em] text-[#131225]">
+            <div className="text-[15px] font-medium tracking-[-0.01em] text-[#111111]">
               Stay connected with HTI One
             </div>
-            <p className="mt-2 text-[14px] leading-[21px] text-[#52525B]">
+            <p className="mt-2 text-[14px] leading-[21px] text-[#525252]">
               Enter your work email for product updates or a tailored walkthrough.
             </p>
 
@@ -152,7 +152,7 @@ export function FooterAx() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Enter your email"
-                  className="h-12 flex-1 rounded-full border border-[#E4E4E7] bg-white px-5 text-[14px] text-[#131225] placeholder:text-[#71717A] focus:border-[#635BFF] focus:outline-none"
+                  className="h-12 flex-1 rounded-full border border-[#E5E5E5] bg-white px-5 text-[14px] text-[#111111] placeholder:text-[#737373] focus:border-[#FF6B35] focus:outline-none"
                 />
                 <ButtonV2
                   type="submit"
@@ -169,20 +169,20 @@ export function FooterAx() {
         </AxReveal>
 
         {/* Bottom Copyright Divider Row matching axnix-slice-8 */}
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#E4E4E7] pt-7 text-[13px] text-[#52525B] sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-[#E5E5E5] pt-7 text-[13px] text-[#525252] sm:flex-row">
           <div>
             &copy; 2026 High Tech Infosystems Pvt. Ltd. All rights reserved.
           </div>
           <div className="flex items-center gap-5">
             <Link
               href="/v1"
-              className="transition-colors hover:text-[#131225]"
+              className="transition-colors hover:text-[#111111]"
             >
               Previous Design (/v1)
             </Link>
             <Link
               href="/login"
-              className="transition-colors hover:text-[#131225]"
+              className="transition-colors hover:text-[#111111]"
             >
               Workspace Sign in
             </Link>

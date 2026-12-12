@@ -93,8 +93,36 @@ export function NavbarV2() {
   const solutionsTriggerRef = useRef<HTMLButtonElement>(null);
   const resourcesTriggerRef = useRef<HTMLButtonElement>(null);
   const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const prefersReducedMotion = useReducedMotion();
+
+  const cancelHoverClose = useCallback(() => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  }, []);
+
+  const openMenuOnHover = useCallback(
+    (target: Exclude<OpenMenuKey, null>) => {
+      cancelHoverClose();
+      setOpenMenu(target);
+    },
+    [cancelHoverClose]
+  );
+
+  const scheduleHoverClose = useCallback(() => {
+    cancelHoverClose();
+    closeTimerRef.current = setTimeout(() => {
+      setOpenMenu(null);
+      closeTimerRef.current = null;
+    }, 150);
+  }, [cancelHoverClose]);
+
+  useEffect(() => {
+    return () => cancelHoverClose();
+  }, [cancelHoverClose]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -167,7 +195,7 @@ export function NavbarV2() {
       }
       className={`fixed top-0 inset-x-0 z-40 w-full transition-colors duration-200 ${
         scrolled || openMenu || mobileOpen
-          ? "border-b border-[#E4E4E7] bg-white/90 backdrop-blur-md shadow-[0_2px_10px_rgba(19,18,37,0.04)]"
+          ? "border-b border-[#E5E5E5] bg-white/90 backdrop-blur-md shadow-[0_2px_10px_rgba(17,17,17,0.04)]"
           : "border-b border-transparent bg-transparent"
       }`}
     >
@@ -180,7 +208,7 @@ export function NavbarV2() {
             className="inline-flex h-11 items-center gap-2.5 rounded-[10px] pr-2"
           >
             <HtiOneMarkV2 theme="light" size={34} />
-            <span className="text-[20px] font-semibold tracking-[-0.03em] text-[#131225]">
+            <span className="text-[20px] font-semibold tracking-[-0.03em] text-[#111111]">
               HTI One
             </span>
           </Link>
@@ -195,9 +223,14 @@ export function NavbarV2() {
               type="button"
               aria-expanded={openMenu === "products"}
               aria-controls="ax-mega-products"
-              onClick={() => toggleMenu("products")}
+              onMouseEnter={() => openMenuOnHover("products")}
+              onMouseLeave={scheduleHoverClose}
+              onClick={() => {
+                cancelHoverClose();
+                toggleMenu("products");
+              }}
               className={`group inline-flex h-11 items-center gap-1 text-[16px] leading-[22.4px] font-medium tracking-[-0.02em] transition-colors cursor-pointer ${
-                openMenu === "products" ? "text-[#4F46E5]" : "text-[#131225]"
+                openMenu === "products" ? "text-[#C2410C]" : "text-[#111111]"
               }`}
             >
               <RollLabel label="Products" />
@@ -215,9 +248,14 @@ export function NavbarV2() {
               type="button"
               aria-expanded={openMenu === "solutions"}
               aria-controls="ax-mega-solutions"
-              onClick={() => toggleMenu("solutions")}
+              onMouseEnter={() => openMenuOnHover("solutions")}
+              onMouseLeave={scheduleHoverClose}
+              onClick={() => {
+                cancelHoverClose();
+                toggleMenu("solutions");
+              }}
               className={`group inline-flex h-11 items-center gap-1 text-[16px] leading-[22.4px] font-medium tracking-[-0.02em] transition-colors cursor-pointer ${
-                openMenu === "solutions" ? "text-[#4F46E5]" : "text-[#131225]"
+                openMenu === "solutions" ? "text-[#C2410C]" : "text-[#111111]"
               }`}
             >
               <RollLabel label="Solutions" />
@@ -232,20 +270,33 @@ export function NavbarV2() {
 
             <a
               href="#pricing"
+              onMouseEnter={() => {
+                cancelHoverClose();
+                setOpenMenu(null);
+              }}
               onClick={handleNavAction}
-              className="group inline-flex h-11 items-center text-[16px] leading-[22.4px] font-medium tracking-[-0.02em] text-[#131225]"
+              className="group inline-flex h-11 items-center text-[16px] leading-[22.4px] font-medium tracking-[-0.02em] text-[#111111]"
             >
               <RollLabel label="Pricing" />
             </a>
 
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => openMenuOnHover("resources")}
+              onMouseLeave={scheduleHoverClose}
+            >
               <button
                 ref={resourcesTriggerRef}
                 type="button"
                 aria-expanded={openMenu === "resources"}
                 aria-controls="ax-menu-resources"
-                onClick={() => toggleMenu("resources")}
-                className="group inline-flex h-11 items-center gap-1 text-[16px] leading-[22.4px] font-medium tracking-[-0.02em] text-[#131225] cursor-pointer"
+                onClick={() => {
+                  cancelHoverClose();
+                  toggleMenu("resources");
+                }}
+                className={`group inline-flex h-11 items-center gap-1 text-[16px] leading-[22.4px] font-medium tracking-[-0.02em] transition-colors cursor-pointer ${
+                  openMenu === "resources" ? "text-[#C2410C]" : "text-[#111111]"
+                }`}
               >
                 <RollLabel label="Resources" />
                 <ChevronDown
@@ -271,40 +322,41 @@ export function NavbarV2() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration }}
-                    className="absolute left-0 top-[calc(100%+10px)] z-50 w-[264px] overflow-hidden rounded-[18px] border border-[#E4E4E7] bg-white shadow-[0_20px_48px_-10px_rgba(19,18,37,0.12)]"
+                    className="absolute left-0 top-full z-50 w-[264px] pt-2.5"
                   >
+                    <div className="overflow-hidden rounded-[18px] border border-[#E5E5E5] bg-white shadow-[0_20px_48px_-10px_rgba(17,17,17,0.12)]">
                     <div
                       aria-hidden="true"
                       className="h-[3px] w-full"
                       style={{
                         background:
-                          "linear-gradient(270deg, #635BFF 20%, #C4B5FD 98%)",
+                          "linear-gradient(270deg, #FF6B35 20%, #FFD1B3 98%)",
                       }}
                     />
                     <div className="p-2">
                       <a
                         href="#how-it-works"
                         onClick={handleNavAction}
-                        className="flex min-h-[44px] items-center justify-between rounded-[11px] px-3 text-[14px] font-medium text-[#131225] transition-colors hover:bg-[#F5F3FF]"
+                        className="flex min-h-[44px] items-center justify-between rounded-[11px] px-3 text-[14px] font-medium text-[#111111] transition-colors hover:bg-[#FFF5ED]"
                       >
                         <span>How it works</span>
-                        <ArrowRight size={13} className="text-[#4F46E5]" />
+                        <ArrowRight size={13} className="text-[#C2410C]" />
                       </a>
                       <a
                         href="#platform"
                         onClick={handleNavAction}
-                        className="flex min-h-[44px] items-center justify-between rounded-[11px] px-3 text-[14px] font-medium text-[#131225] transition-colors hover:bg-[#F5F3FF]"
+                        className="flex min-h-[44px] items-center justify-between rounded-[11px] px-3 text-[14px] font-medium text-[#111111] transition-colors hover:bg-[#FFF5ED]"
                       >
                         <span>Platform overview</span>
-                        <ArrowRight size={13} className="text-[#4F46E5]" />
+                        <ArrowRight size={13} className="text-[#C2410C]" />
                       </a>
                       <a
                         href="#faq"
                         onClick={handleNavAction}
-                        className="flex min-h-[44px] items-center justify-between rounded-[11px] px-3 text-[14px] font-medium text-[#131225] transition-colors hover:bg-[#F5F3FF]"
+                        className="flex min-h-[44px] items-center justify-between rounded-[11px] px-3 text-[14px] font-medium text-[#111111] transition-colors hover:bg-[#FFF5ED]"
                       >
                         <span>Frequently asked questions</span>
-                        <ArrowRight size={13} className="text-[#4F46E5]" />
+                        <ArrowRight size={13} className="text-[#C2410C]" />
                       </a>
                       <button
                         type="button"
@@ -312,11 +364,12 @@ export function NavbarV2() {
                           setOpenMenu(null);
                           openModal("book-demo");
                         }}
-                        className="flex min-h-[44px] w-full items-center justify-between rounded-[11px] px-3 text-left text-[14px] font-medium text-[#131225] transition-colors hover:bg-[#F5F3FF] cursor-pointer"
+                        className="flex min-h-[44px] w-full items-center justify-between rounded-[11px] px-3 text-left text-[14px] font-medium text-[#111111] transition-colors hover:bg-[#FFF5ED] cursor-pointer"
                       >
                         <span>Contact team</span>
-                        <ArrowRight size={13} className="text-[#4F46E5]" />
+                        <ArrowRight size={13} className="text-[#C2410C]" />
                       </button>
+                    </div>
                     </div>
                   </motion.div>
                 )}
@@ -328,7 +381,7 @@ export function NavbarV2() {
           <div className="hidden items-center gap-3 lg:flex">
             <Link
               href="/login"
-              className="group inline-flex h-[38px] items-center px-2.5 text-[15px] leading-[22px] font-medium tracking-[-0.02em] text-[#131225]"
+              className="group inline-flex h-[38px] items-center px-2.5 text-[15px] leading-[22px] font-medium tracking-[-0.02em] text-[#111111]"
             >
               <RollLabel label="Log in" />
             </Link>
@@ -336,7 +389,7 @@ export function NavbarV2() {
               variant="outline"
               size="sm"
               onClick={() => openModal("book-demo")}
-              className="!h-[38px] !px-4 !text-[15px] !font-medium !tracking-[-0.02em] bg-white/85 backdrop-blur-sm border-[#E4E4E7] hover:bg-white"
+              className="!h-[38px] !px-4 !text-[15px] !font-medium !tracking-[-0.02em] bg-white/85 backdrop-blur-sm border-[#E5E5E5] hover:bg-white"
             >
               Book a demo
             </ButtonV2>
@@ -371,7 +424,7 @@ export function NavbarV2() {
               aria-expanded={mobileOpen}
               aria-controls="ax-mobile-drawer"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#111111] text-white transition-colors hover:bg-[#27272A] cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] bg-[#111111] text-white transition-colors hover:bg-[#262626] cursor-pointer"
             >
               {mobileOpen ? (
                 <X size={20} />
@@ -403,14 +456,18 @@ export function NavbarV2() {
           >
             <div className="pointer-events-none absolute left-0 right-0 top-full z-50">
               <ContainerV2 className="pt-2">
-                <div className="pointer-events-auto overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white shadow-[0_24px_60px_-12px_rgba(19,18,37,0.14)]">
+                <div
+                  onMouseEnter={cancelHoverClose}
+                  onMouseLeave={scheduleHoverClose}
+                  className="pointer-events-auto overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white shadow-[0_24px_60px_-12px_rgba(17,17,17,0.14)]"
+                >
                   <div className="grid grid-cols-12">
                     {/* Left Featured Hero-Gradient Panel */}
                     <div
-                      className="relative col-span-4 flex flex-col justify-between overflow-hidden border-r border-[#E4E4E7] p-6"
+                      className="relative col-span-4 flex flex-col justify-between overflow-hidden border-r border-[#E5E5E5] p-6"
                       style={{
                         background:
-                          "linear-gradient(145deg, #FFFFFF 0%, #E8E5FF 48%, #C4B5FD 100%)",
+                          "linear-gradient(145deg, #FFFFFF 0%, #FFF5ED 48%, #FFD1B3 100%)",
                       }}
                     >
                       <div
@@ -418,18 +475,18 @@ export function NavbarV2() {
                         className="pointer-events-none absolute -right-10 -bottom-12 h-[180px] w-[180px] rounded-full opacity-55 blur-[42px]"
                         style={{
                           background:
-                            "linear-gradient(270deg, #635BFF 20%, #C4B5FD 98%)",
+                            "linear-gradient(270deg, #FF6B35 20%, #FFD1B3 98%)",
                         }}
                       />
                       <div className="relative z-10">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6FE] bg-white/85 px-2.5 py-1 text-[11px] font-medium text-[#4F46E5]">
-                          <Sparkles size={11} className="text-[#635BFF]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD1B3] bg-white/85 px-2.5 py-1 text-[11px] font-medium text-[#C2410C]">
+                          <Sparkles size={11} className="text-[#FF6B35]" />
                           HTI One Platform
                         </span>
-                        <h3 className="mt-4 text-[20px] leading-[26px] font-medium tracking-[-0.02em] text-[#131225]">
+                        <h3 className="mt-4 text-[20px] leading-[26px] font-medium tracking-[-0.02em] text-[#111111]">
                           Five products. One workspace.
                         </h3>
-                        <p className="mt-2 text-[13px] leading-[19px] text-[#52525B]">
+                        <p className="mt-2 text-[13px] leading-[19px] text-[#525252]">
                           Manage hiring, business calls, customer conversations, campaigns and customer relationships under one login.
                         </p>
                       </div>
@@ -441,7 +498,7 @@ export function NavbarV2() {
                             setOpenMenu(null);
                             openModal("start-free");
                           }}
-                          className="inline-flex h-9 items-center gap-2 rounded-full bg-[#111111] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#27272A] cursor-pointer"
+                          className="inline-flex h-9 items-center gap-2 rounded-full bg-[#111111] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#262626] cursor-pointer"
                         >
                           <span>Start free</span>
                           <ArrowRight size={13} />
@@ -452,13 +509,13 @@ export function NavbarV2() {
                     {/* Right 5 Products Grid */}
                     <div className="col-span-8 p-6">
                       <div className="mb-3 flex items-center justify-between px-3">
-                        <span className="text-[11px] font-semibold tracking-[0.08em] text-[#52525B] uppercase">
+                        <span className="text-[11px] font-semibold tracking-[0.08em] text-[#525252] uppercase">
                           Core Products
                         </span>
                         <a
                           href="#platform"
                           onClick={handleNavAction}
-                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#4F46E5] hover:underline"
+                          className="inline-flex items-center gap-1 text-[12px] font-medium text-[#C2410C] hover:underline"
                         >
                           <span>View all modules</span>
                           <ArrowRight size={12} />
@@ -471,22 +528,22 @@ export function NavbarV2() {
                             key={item.id}
                             href={item.href}
                             onClick={handleNavAction}
-                            className="group flex items-start gap-3.5 rounded-[14px] border border-transparent p-3 transition-all duration-150 hover:border-[#DDD6FE] hover:bg-[#F5F3FF]"
+                            className="group flex items-start gap-3.5 rounded-[14px] border border-transparent p-3 transition-all duration-150 hover:border-[#FFD1B3] hover:bg-[#FFF5ED]"
                           >
                             <span className="shrink-0 transition-transform duration-150 group-hover:scale-105">
                               <ProductIconV2 productId={item.id} size="md" />
                             </span>
                             <div className="min-w-0 flex-1">
                               <div className="flex items-center justify-between gap-2">
-                                <span className="block text-[15px] leading-[22px] font-semibold tracking-[-0.01em] text-[#131225]">
+                                <span className="block text-[15px] leading-[22px] font-semibold tracking-[-0.01em] text-[#111111]">
                                   {item.name}
                                 </span>
                                 <ArrowRight
                                   size={13}
-                                  className="shrink-0 -translate-x-1 text-[#635BFF] opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100"
+                                  className="shrink-0 -translate-x-1 text-[#FF6B35] opacity-0 transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100"
                                 />
                               </div>
-                              <span className="mt-0.5 block text-[13px] leading-[18px] text-[#52525B]">
+                              <span className="mt-0.5 block text-[13px] leading-[18px] text-[#525252]">
                                 {item.description}
                               </span>
                             </div>
@@ -497,15 +554,15 @@ export function NavbarV2() {
                   </div>
 
                   {/* Subtle Frosted Bottom Strip */}
-                  <div className="flex items-center justify-between border-t border-[#E4E4E7] bg-[#F8FAFC] px-6 py-3 text-[12px] text-[#52525B]">
+                  <div className="flex items-center justify-between border-t border-[#E5E5E5] bg-[#FAFAFA] px-6 py-3 text-[12px] text-[#525252]">
                     <span className="inline-flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-[#635BFF]" />
+                      <span className="h-2 w-2 rounded-full bg-[#FF6B35]" />
                       Start with one product. Grow with the entire platform.
                     </span>
                     <a
                       href="#workflow"
                       onClick={handleNavAction}
-                      className="inline-flex items-center gap-1 font-medium text-[#131225] hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-[#111111] hover:underline"
                     >
                       <span>See connected workflows</span>
                       <ArrowRight size={12} />
@@ -533,24 +590,28 @@ export function NavbarV2() {
           >
             <div className="pointer-events-none absolute left-0 right-0 top-full z-50">
               <ContainerV2 className="pt-2">
-                <div className="pointer-events-auto overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white shadow-[0_24px_60px_-12px_rgba(19,18,37,0.14)]">
+                <div
+                  onMouseEnter={cancelHoverClose}
+                  onMouseLeave={scheduleHoverClose}
+                  className="pointer-events-auto overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white shadow-[0_24px_60px_-12px_rgba(17,17,17,0.14)]"
+                >
                   <div className="grid grid-cols-12">
                     <div
-                      className="relative col-span-4 flex flex-col justify-between overflow-hidden border-r border-[#E4E4E7] p-6"
+                      className="relative col-span-4 flex flex-col justify-between overflow-hidden border-r border-[#E5E5E5] p-6"
                       style={{
                         background:
-                          "linear-gradient(145deg, #FFFFFF 0%, #E8E5FF 48%, #C4B5FD 100%)",
+                          "linear-gradient(145deg, #FFFFFF 0%, #FFF5ED 48%, #FFD1B3 100%)",
                       }}
                     >
                       <div>
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD6FE] bg-white/85 px-2.5 py-1 text-[11px] font-medium text-[#4F46E5]">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#635BFF]" />
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FFD1B3] bg-white/85 px-2.5 py-1 text-[11px] font-medium text-[#C2410C]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#FF6B35]" />
                           Small and growing businesses
                         </span>
-                        <h3 className="mt-4 text-[20px] leading-[26px] font-medium tracking-[-0.02em] text-[#131225]">
+                        <h3 className="mt-4 text-[20px] leading-[26px] font-medium tracking-[-0.02em] text-[#111111]">
                           Built for teams like yours.
                         </h3>
-                        <p className="mt-2 text-[13px] leading-[19px] text-[#52525B]">
+                        <p className="mt-2 text-[13px] leading-[19px] text-[#525252]">
                           Connected tools for staffing agencies, HR teams, customer support and sales teams.
                         </p>
                       </div>
@@ -561,7 +622,7 @@ export function NavbarV2() {
                             setOpenMenu(null);
                             openModal("book-demo");
                           }}
-                          className="inline-flex h-9 items-center gap-2 rounded-full bg-[#111111] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#27272A] cursor-pointer"
+                          className="inline-flex h-9 items-center gap-2 rounded-full bg-[#111111] px-4 text-[13px] font-medium text-white transition-colors hover:bg-[#262626] cursor-pointer"
                         >
                           <span>Book a demo</span>
                           <ArrowRight size={13} />
@@ -570,7 +631,7 @@ export function NavbarV2() {
                     </div>
 
                     <div className="col-span-8 p-6">
-                      <div className="mb-3 px-3 text-[11px] font-semibold tracking-[0.08em] text-[#52525B] uppercase">
+                      <div className="mb-3 px-3 text-[11px] font-semibold tracking-[0.08em] text-[#525252] uppercase">
                         Solutions By Team
                       </div>
                       <div className="grid grid-cols-2 gap-3">
@@ -579,10 +640,10 @@ export function NavbarV2() {
                             key={item.id}
                             href={item.href}
                             onClick={handleNavAction}
-                            className="group flex min-h-[60px] items-center justify-between gap-3 rounded-[14px] border border-[#E4E4E7] bg-[#F8FAFC]/80 px-4 py-3 text-[15px] font-medium tracking-[-0.01em] text-[#131225] transition-all duration-150 hover:border-[#C4B5FD] hover:bg-[#F5F3FF]"
+                            className="group flex min-h-[60px] items-center justify-between gap-3 rounded-[14px] border border-[#E5E5E5] bg-[#FAFAFA]/80 px-4 py-3 text-[15px] font-medium tracking-[-0.01em] text-[#111111] transition-all duration-150 hover:border-[#FFD1B3] hover:bg-[#FFF5ED]"
                           >
                             <span>{item.title}</span>
-                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#4F46E5] shadow-[0_1px_2px_rgba(19,18,37,0.06)] transition-transform group-hover:translate-x-0.5">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-[#C2410C] shadow-[0_1px_2px_rgba(17,17,17,0.06)] transition-transform group-hover:translate-x-0.5">
                               <ArrowRight size={12} />
                             </span>
                           </a>
@@ -612,10 +673,10 @@ export function NavbarV2() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration }}
-            className="border-t border-[#E4E4E7] bg-white lg:hidden"
+            className="border-t border-[#E5E5E5] bg-white lg:hidden"
           >
             <ContainerV2 className="max-h-[calc(100vh-76px)] overflow-y-auto py-4">
-              <div className="divide-y divide-[#E4E4E7]">
+              <div className="divide-y divide-[#E5E5E5]">
                 {/* Products Accordion */}
                 <div>
                   <button
@@ -627,7 +688,7 @@ export function NavbarV2() {
                         prev === "products" ? null : "products"
                       )
                     }
-                    className="flex min-h-[48px] w-full items-center justify-between py-2 text-left text-[16px] font-medium text-[#131225] cursor-pointer"
+                    className="flex min-h-[48px] w-full items-center justify-between py-2 text-left text-[16px] font-medium text-[#111111] cursor-pointer"
                   >
                     <span>Products</span>
                     <ChevronDown
@@ -646,14 +707,14 @@ export function NavbarV2() {
                           key={item.id}
                           href={item.href}
                           onClick={handleNavAction}
-                          className="flex min-h-[52px] items-start gap-3 rounded-[12px] p-2.5 transition-colors hover:bg-[#F5F3FF]"
+                          className="flex min-h-[52px] items-start gap-3 rounded-[12px] p-2.5 transition-colors hover:bg-[#FFF5ED]"
                         >
                           <ProductIconV2 productId={item.id} size="md" />
                           <div>
-                            <span className="block text-[15px] font-semibold text-[#131225]">
+                            <span className="block text-[15px] font-semibold text-[#111111]">
                               {item.name}
                             </span>
-                            <span className="block text-[13px] text-[#52525B]">
+                            <span className="block text-[13px] text-[#525252]">
                               {item.description}
                             </span>
                           </div>
@@ -674,7 +735,7 @@ export function NavbarV2() {
                         prev === "solutions" ? null : "solutions"
                       )
                     }
-                    className="flex min-h-[48px] w-full items-center justify-between py-2 text-left text-[16px] font-medium text-[#131225] cursor-pointer"
+                    className="flex min-h-[48px] w-full items-center justify-between py-2 text-left text-[16px] font-medium text-[#111111] cursor-pointer"
                   >
                     <span>Solutions</span>
                     <ChevronDown
@@ -693,7 +754,7 @@ export function NavbarV2() {
                           key={item.id}
                           href={item.href}
                           onClick={handleNavAction}
-                          className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[15px] font-medium text-[#131225] hover:bg-[#F5F3FF]"
+                          className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[15px] font-medium text-[#111111] hover:bg-[#FFF5ED]"
                         >
                           {item.title}
                         </a>
@@ -705,7 +766,7 @@ export function NavbarV2() {
                 <a
                   href="#pricing"
                   onClick={handleNavAction}
-                  className="flex min-h-[48px] items-center text-[16px] font-medium text-[#131225]"
+                  className="flex min-h-[48px] items-center text-[16px] font-medium text-[#111111]"
                 >
                   Pricing
                 </a>
@@ -720,7 +781,7 @@ export function NavbarV2() {
                         prev === "resources" ? null : "resources"
                       )
                     }
-                    className="flex min-h-[48px] w-full items-center justify-between py-2 text-left text-[16px] font-medium text-[#131225] cursor-pointer"
+                    className="flex min-h-[48px] w-full items-center justify-between py-2 text-left text-[16px] font-medium text-[#111111] cursor-pointer"
                   >
                     <span>Resources</span>
                     <ChevronDown
@@ -737,14 +798,14 @@ export function NavbarV2() {
                       <a
                         href="#platform"
                         onClick={handleNavAction}
-                        className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[14px] font-medium text-[#131225] hover:bg-[#F5F3FF]"
+                        className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[14px] font-medium text-[#111111] hover:bg-[#FFF5ED]"
                       >
                         Platform overview
                       </a>
                       <a
                         href="#faq"
                         onClick={handleNavAction}
-                        className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[14px] font-medium text-[#131225] hover:bg-[#F5F3FF]"
+                        className="flex min-h-[44px] items-center rounded-[10px] px-3 text-[14px] font-medium text-[#111111] hover:bg-[#FFF5ED]"
                       >
                         Frequently asked questions
                       </a>
@@ -754,7 +815,7 @@ export function NavbarV2() {
                           setMobileOpen(false);
                           openModal("book-demo");
                         }}
-                        className="flex min-h-[44px] w-full items-center rounded-[10px] px-3 text-left text-[14px] font-medium text-[#131225] hover:bg-[#F5F3FF] cursor-pointer"
+                        className="flex min-h-[44px] w-full items-center rounded-[10px] px-3 text-left text-[14px] font-medium text-[#111111] hover:bg-[#FFF5ED] cursor-pointer"
                       >
                         Contact team
                       </button>
@@ -763,11 +824,11 @@ export function NavbarV2() {
                 </div>
               </div>
 
-              <div className="mt-4 space-y-2.5 border-t border-[#E4E4E7] pt-4">
+              <div className="mt-4 space-y-2.5 border-t border-[#E5E5E5] pt-4">
                 <Link
                   href="/login"
                   onClick={handleNavAction}
-                  className="flex min-h-[44px] w-full items-center justify-center rounded-[30px] border border-[#E4E4E7] text-[15px] font-medium text-[#131225] hover:bg-[#F5F3FF]"
+                  className="flex min-h-[44px] w-full items-center justify-center rounded-[30px] border border-[#E5E5E5] text-[15px] font-medium text-[#111111] hover:bg-[#FFF5ED]"
                 >
                   Log in
                 </Link>

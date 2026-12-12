@@ -83,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${interDisplay.variable} ${inter.variable} ${generalSans.variable} ${newsreader.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F8FAFC] text-[#131225]">
+      <body className="min-h-full flex flex-col bg-[#FAFAFA] text-[#111111]">
         {children}
       </body>
     </html>

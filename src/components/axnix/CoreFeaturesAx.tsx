@@ -188,14 +188,14 @@ function AnimatedPreviewWidget({
         <div className="flex items-center gap-2.5">
           <ProductIconV2 productId={card.id} size="sm" />
           <div>
-            <span className="block text-[14px] font-semibold text-[#131225]">
+            <span className="block text-[14px] font-semibold text-[#111111]">
               {card.previewTitle}
             </span>
-            <span className="flex items-center gap-1.5 text-[11px] font-medium text-[#4F46E5]">
+            <span className="flex items-center gap-1.5 text-[11px] font-medium text-[#C2410C]">
               {!prefersReducedMotion && (
                 <motion.span
                   aria-hidden="true"
-                  className="inline-block h-1.5 w-1.5 rounded-full bg-[#635BFF]"
+                  className="inline-block h-1.5 w-1.5 rounded-full bg-[#FF6B35]"
                   animate={{ scale: [1, 1.6, 1], opacity: [0.9, 0.35, 0.9] }}
                   transition={{ duration: 1.4, repeat: Infinity }}
                 />
@@ -211,7 +211,7 @@ function AnimatedPreviewWidget({
             {[7, 13, 9, 14, 8].map((h, i) => (
               <motion.span
                 key={i}
-                className="w-[2px] rounded-full bg-[#635BFF]"
+                className="w-[2px] rounded-full bg-[#FF6B35]"
                 style={{ height: `${h}px` }}
                 animate={{ scaleY: [0.45, 1.15, 0.45] }}
                 transition={{ duration: 0.75, repeat: Infinity, delay: i * 0.1 }}
@@ -219,18 +219,18 @@ function AnimatedPreviewWidget({
             ))}
           </div>
         ) : card.id === "htichat" && !prefersReducedMotion ? (
-          <div className="flex items-center gap-1 rounded-full bg-[#E8E5FF] px-2 py-1" aria-hidden="true">
+          <div className="flex items-center gap-1 rounded-full bg-[#FFF5ED] px-2 py-1" aria-hidden="true">
             {[0, 1, 2].map((d) => (
               <motion.span
                 key={d}
-                className="h-1.5 w-1.5 rounded-full bg-[#635BFF]"
+                className="h-1.5 w-1.5 rounded-full bg-[#FF6B35]"
                 animate={{ y: [0, -2.5, 0], opacity: [0.4, 1, 0.4] }}
                 transition={{ duration: 0.85, repeat: Infinity, delay: d * 0.14 }}
               />
             ))}
           </div>
         ) : (
-          <MiniIcon size={15} className="text-[#4F46E5]" />
+          <MiniIcon size={15} className="text-[#C2410C]" />
         )}
       </div>
 
@@ -258,20 +258,20 @@ function AnimatedPreviewWidget({
                   aria-hidden="true"
                   className="h-1.5 w-1.5 shrink-0 rounded-full"
                   animate={{
-                    backgroundColor: isCurrent ? "#635BFF" : "#E4E4E7",
+                    backgroundColor: isCurrent ? "#FF6B35" : "#E5E5E5",
                     scale: isCurrent ? [1, 1.4, 1] : 1,
                   }}
                   transition={{ duration: 0.9, repeat: isCurrent ? Infinity : 0 }}
                 />
-                <span className="truncate text-[13px] font-medium text-[#131225]">
+                <span className="truncate text-[13px] font-medium text-[#111111]">
                   {it.label}
                 </span>
               </div>
               <span
                 className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-colors duration-300 ${
                   isCurrent
-                    ? "bg-[#635BFF] text-white"
-                    : "bg-[#E8E5FF] text-[#4F46E5]"
+                    ? "bg-[#FF6B35] text-white"
+                    : "bg-[#FFF5ED] text-[#C2410C]"
                 }`}
               >
                 {it.badge}
@@ -290,7 +290,7 @@ export function CoreFeaturesAx() {
   return (
     <section
       id="platform"
-      className="overflow-x-clip bg-[#F8FAFC] py-16 md:py-24 lg:py-28"
+      className="overflow-x-clip bg-[#FAFAFA] py-16 md:py-24 lg:py-28"
     >
       <ContainerV2>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
@@ -299,11 +299,11 @@ export function CoreFeaturesAx() {
             <AxReveal direction="left" distance={56}>
               <AxStatusPill label="Our products" />
 
-              <h2 className="mt-5 text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-[#131225] md:text-[48px] md:leading-[56px]">
+              <h2 className="mt-5 text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-[#111111] md:text-[48px] md:leading-[56px]">
                 Five products. One connected platform.
               </h2>
 
-              <p className="mt-4 max-w-[440px] text-[16px] leading-[25px] text-[#52525B]">
+              <p className="mt-4 max-w-[440px] text-[16px] leading-[25px] text-[#525252]">
                 Choose the tools your business needs. Each product works on its own and connects with the other HTI One products.
               </p>
             </AxReveal>
@@ -330,12 +330,12 @@ export function CoreFeaturesAx() {
                   {/* Card Left Copy Pane */}
                   <div className="flex flex-col justify-between sm:col-span-6">
                     <div>
-                      <span className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#F8FAFC] px-3.5 py-1.5 text-[13px] font-medium text-[#131225]">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] px-3.5 py-1.5 text-[13px] font-medium text-[#111111]">
                         <span className="relative flex h-2 w-2 items-center justify-center">
                           {!prefersReducedMotion && (
                             <motion.span
                               aria-hidden="true"
-                              className="absolute h-2 w-2 rounded-full bg-[#635BFF]"
+                              className="absolute h-2 w-2 rounded-full bg-[#FF6B35]"
                               animate={{ scale: [1, 2.2], opacity: [0.45, 0] }}
                               transition={{
                                 duration: 1.5,
@@ -345,22 +345,22 @@ export function CoreFeaturesAx() {
                               }}
                             />
                           )}
-                          <span className="relative h-2 w-2 rounded-full bg-[#635BFF]" />
+                          <span className="relative h-2 w-2 rounded-full bg-[#FF6B35]" />
                         </span>
                         {card.pill}
                       </span>
 
-                      <h3 className="mt-5 text-[24px] leading-[1.28] font-medium tracking-[-0.03em] text-[#131225] md:text-[26px] md:leading-[33px]">
+                      <h3 className="mt-5 text-[24px] leading-[1.28] font-medium tracking-[-0.03em] text-[#111111] md:text-[26px] md:leading-[33px]">
                         {card.heading}
                       </h3>
 
-                      <p className="mt-3.5 text-[15px] leading-[22px] text-[#52525B]">
+                      <p className="mt-3.5 text-[15px] leading-[22px] text-[#525252]">
                         {card.description}
                       </p>
                     </div>
 
-                    <div className="mt-8 border-t border-[#E4E4E7] pt-4">
-                      <span className="inline-flex items-start gap-2 text-[13px] leading-[18px] text-[#52525B]">
+                    <div className="mt-8 border-t border-[#E5E5E5] pt-4">
+                      <span className="inline-flex items-start gap-2 text-[13px] leading-[18px] text-[#525252]">
                         <CheckCircle2
                           size={15}
                           className="mt-0.5 shrink-0 text-[#16A34A]"
@@ -375,11 +375,11 @@ export function CoreFeaturesAx() {
                     className="mt-6 flex min-h-[290px] items-center justify-center overflow-hidden rounded-[18px] p-5 sm:col-span-6 sm:mt-0 sm:min-h-[340px] sm:p-6"
                     style={{
                       background: [
-                        "linear-gradient(145deg, #F5F3FF 0%, #C4B5FD 55%, #818CF8 100%)",
-                        "linear-gradient(155deg, #F5F3FF 0%, #DDD6FE 50%, #635BFF 100%)",
-                        "linear-gradient(135deg, #E8E5FF 0%, #C4B5FD 55%, #818CF8 100%)",
-                        "linear-gradient(160deg, #F5F3FF 0%, #C4B5FD 48%, #4F46E5 100%)",
-                        "linear-gradient(130deg, #F5F3FF 0%, #DDD6FE 58%, #818CF8 100%)",
+                        "linear-gradient(145deg, #FFF5ED 0%, #FFD1B3 55%, #FF9F68 100%)",
+                        "linear-gradient(155deg, #FFF5ED 0%, #FFE8D6 50%, #FF6B35 100%)",
+                        "linear-gradient(135deg, #FFF5ED 0%, #FFD1B3 55%, #FF9F68 100%)",
+                        "linear-gradient(160deg, #FFF5ED 0%, #FFD1B3 48%, #C2410C 100%)",
+                        "linear-gradient(130deg, #FFF5ED 0%, #FFE8D6 58%, #FF9F68 100%)",
                       ][idx % 5],
                     }}
                   >

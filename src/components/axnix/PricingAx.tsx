@@ -76,7 +76,7 @@ export function PricingAx() {
   return (
     <section
       id="pricing"
-      className="overflow-x-clip bg-[#F8FAFC] py-16 md:py-24 lg:py-28"
+      className="overflow-x-clip bg-[#FAFAFA] py-16 md:py-24 lg:py-28"
     >
       <ContainerV2>
         {/* Centered Header matching Axnix Pricing stagger */}
@@ -86,13 +86,13 @@ export function PricingAx() {
           </AxReveal>
 
           <AxReveal direction="up" distance={44} delay={0.07}>
-            <h2 className="mt-5 text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-[#131225] md:text-[48px] md:leading-[57.6px]">
+            <h2 className="mt-5 text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-[#111111] md:text-[48px] md:leading-[57.6px]">
               Choose what works for your business.
             </h2>
           </AxReveal>
 
           <AxReveal direction="up" distance={28} delay={0.14}>
-            <p className="mx-auto mt-4 max-w-[480px] text-[16px] leading-[24px] text-[#52525B]">
+            <p className="mx-auto mt-4 max-w-[480px] text-[16px] leading-[24px] text-[#525252]">
               Start free, choose individual products or explore the complete HTI One suite.
             </p>
           </AxReveal>
@@ -127,22 +127,22 @@ export function PricingAx() {
                 whileHover={prefersReducedMotion ? undefined : { y: -4 }}
                 className={`flex flex-col justify-between rounded-[30px] border p-8 transition-shadow md:p-9 ${
                   isDark
-                    ? "border-[#312E81] bg-[#181825] text-white shadow-[0_24px_48px_-24px_rgba(49,46,129,0.45)]"
-                    : "border-[#E4E4E7] bg-white text-[#131225] hover:shadow-[0_14px_34px_-18px_rgba(19,18,37,0.12)]"
+                    ? "border-[#262626] bg-[#171717] text-white shadow-[0_24px_48px_-24px_rgba(17,17,17,0.45)]"
+                    : "border-[#E5E5E5] bg-white text-[#111111] hover:shadow-[0_14px_34px_-18px_rgba(17,17,17,0.12)]"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between">
                     <span
                       className={`text-[16px] font-medium tracking-[-0.01em] ${
-                        isDark ? "text-white" : "text-[#131225]"
+                        isDark ? "text-white" : "text-[#111111]"
                       }`}
                     >
                       {plan.tier}
                     </span>
                     {isDark && (
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[12px] font-medium text-[#E8E5FF]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#818CF8]" />
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[12px] font-medium text-[#FFF5ED]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#FF9F68]" />
                         Choose tools
                       </span>
                     )}
@@ -151,14 +151,14 @@ export function PricingAx() {
                   <div className="mt-6">
                     <div
                       className={`text-[36px] leading-[1.1] font-medium tracking-[-0.03em] md:text-[42px] ${
-                        isDark ? "text-white" : "text-[#131225]"
+                        isDark ? "text-white" : "text-[#111111]"
                       }`}
                     >
                       {plan.headline}
                     </div>
                     <p
                       className={`mt-3 text-[14px] leading-[21px] ${
-                        isDark ? "text-[#A1A1AA]" : "text-[#52525B]"
+                        isDark ? "text-[#A1A1AA]" : "text-[#525252]"
                       }`}
                     >
                       {plan.subline}
@@ -190,7 +190,7 @@ export function PricingAx() {
 
                   <div
                     className={`my-7 h-px w-full ${
-                      isDark ? "bg-white/15" : "bg-[#E4E4E7]"
+                      isDark ? "bg-white/15" : "bg-[#E5E5E5]"
                     }`}
                   />
 
@@ -203,12 +203,12 @@ export function PricingAx() {
                         <Check
                           size={16}
                           className={`mt-0.5 shrink-0 ${
-                            isDark ? "text-[#A78BFA]" : "text-[#4F46E5]"
+                            isDark ? "text-[#FF9F68]" : "text-[#C2410C]"
                           }`}
                         />
                         <span
                           className={
-                            isDark ? "text-[#E4E4E7]" : "text-[#52525B]"
+                            isDark ? "text-[#E5E5E5]" : "text-[#525252]"
                           }
                         >
                           {bullet}

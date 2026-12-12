@@ -1,3 +1,4 @@
+export { ProductOverviewStripAx } from "./ProductOverviewStripAx";
 export { BrandMarqueeAx } from "./BrandMarqueeAx";
 export { AboutChallengeAx } from "./AboutChallengeAx";
 export { CoreFeaturesAx } from "./CoreFeaturesAx";

@@ -1,70 +1,71 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   HTI One — Electric Indigo & Lavender Global Design System Tokens
+   HTI One — Sunset Orange & Black Global Design System Tokens
    ========================================================================== */
 
 :root {
-  /* === Core Electric Indigo & Lavender Palette === */
-  --primary-50: #F5F3FF;
-  --primary-100: #E8E5FF;
-  --primary-200: #DDD6FE;
-  --primary-300: #C4B5FD;
-  --primary-400: #A78BFA;
-  --primary-500: #818CF8;
-  --primary-600: #635BFF;
-  --primary-700: #4F46E5;
-  --primary-800: #3730A3;
-  --primary-900: #312E81;
+  /* === Core Sunset Orange & Black Palette === */
+  --primary-50: #FFF5ED;
+  --primary-100: #FFE8D6;
+  --primary-200: #FFD1B3;
+  --primary-300: #FFB88E;
+  --primary-400: #FF9F68;
+  --primary-500: #FF854F;
+  --primary-600: #FF6B35;
+  --primary-700: #EA580C;
+  --primary-800: #C2410C;
+  --primary-900: #7C2D12;
 
-  --brand-primary: #635BFF;
-  --brand-hover: #4F46E5;
-  --brand-light: #E8E5FF;
-  --brand-glow: #818CF8;
-  --brand-lavender: #C4B5FD;
+  --brand-primary: #FF6B35;
+  --brand-hover: #C2410C;
+  --brand-light: #FFF5ED;
+  --brand-glow: #FF9F68;
+  --brand-peach: #FFD1B3;
+  --brand-lavender: #FFD1B3;
 
-  --background: #F8FAFC;
-  --background-secondary: #F5F5F7;
+  --background: #FAFAFA;
+  --background-secondary: #F4F4F5;
   --surface: #FFFFFF;
 
-  --foreground: #131225;
-  --text-secondary: #52525B;
-  --text-muted: #71717A;
-  --border: #E4E4E7;
+  --foreground: #111111;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --border: #E5E5E5;
 
   --button-primary: #111111;
-  --button-primary-hover: #27272A;
+  --button-primary-hover: #262626;
 
-  --dark-background: #0D0D14;
-  --dark-surface: #181825;
+  --dark-background: #0D0D0D;
+  --dark-surface: #171717;
 
   --gradient-hero: radial-gradient(
     ellipse at 85% 5%,
-    #818CF8 0%,
-    #C4B5FD 40%,
-    #F8FAFC 85%
+    #FF9F68 0%,
+    #FFD1B3 40%,
+    #FAFAFA 85%
   );
 
   --gradient-product: linear-gradient(
     145deg,
-    #F5F3FF 0%,
-    #C4B5FD 55%,
-    #818CF8 100%
+    #FFF5ED 0%,
+    #FFD1B3 55%,
+    #FF9F68 100%
   );
 
   --gradient-dark: radial-gradient(
     ellipse at 50% 0%,
-    #312E81 0%,
-    #181825 45%,
-    #0D0D14 85%
+    #431407 0%,
+    #171717 45%,
+    #0D0D0D 85%
   );
 
   --gradient-cta: linear-gradient(
     115deg,
     #FFFFFF 0%,
-    #E8E5FF 35%,
-    #C4B5FD 65%,
-    #818CF8 100%
+    #FFF5ED 35%,
+    #FFD1B3 65%,
+    #FF9F68 100%
   );
 
   /* === Unified Theme Aliases === */
@@ -85,17 +86,17 @@
   --color-body-text: var(--text-secondary);
   --color-muted-text: var(--text-muted);
   --color-border: var(--border);
-  --color-border-strong: #D4D4D8;
+  --color-border-strong: #D4D4D4;
   --color-focus-ring: var(--brand-primary);
 
   --gradient-brand: var(--gradient-product);
 
   /* === Shadows === */
-  --shadow-xs: 0 1px 2px rgba(19, 18, 37, 0.04);
-  --shadow-sm: 0 2px 10px rgba(19, 18, 37, 0.05);
-  --shadow-md: 0 8px 28px rgba(19, 18, 37, 0.07);
-  --shadow-lg: 0 24px 60px -12px rgba(19, 18, 37, 0.12);
-  --shadow-focus: 0 0 0 3px rgba(99, 91, 255, 0.22);
+  --shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.04);
+  --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.05);
+  --shadow-md: 0 8px 28px rgba(17, 17, 17, 0.07);
+  --shadow-lg: 0 24px 60px -12px rgba(17, 17, 17, 0.12);
+  --shadow-focus: 0 0 0 3px rgba(255, 107, 53, 0.22);
 
   /* === Semantic Compatibility Aliases === */
   --bg-page: var(--background);
@@ -108,7 +109,7 @@
   --text-muted: var(--text-muted);
   --text-inverse: #FFFFFF;
   --border-default: var(--border);
-  --border-strong: #D4D4D8;
+  --border-strong: #D4D4D4;
   --border-focus: var(--brand-primary);
 
   /* === Legacy v1 Tokens (preserved strictly for /v1, /login, /design-system) === */
@@ -201,6 +202,7 @@ html {
   color: var(--color-heading);
   overflow-x: clip;
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {

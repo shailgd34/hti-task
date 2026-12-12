@@ -29,7 +29,7 @@ export const AX_VIEWPORT = {
 
 /**
  * AxStatusPill
- * Signature Axnix pill badge with continuous radial pulse halo around #635BFF indicator.
+ * Signature Axnix pill badge with continuous radial pulse halo around #FF6B35 indicator.
  */
 export function AxStatusPill({
   label,
@@ -42,13 +42,13 @@ export function AxStatusPill({
 
   return (
     <span
-      className={`inline-flex items-center gap-2.5 rounded-full border border-[#E4E4E7] bg-white px-3.5 py-1.5 text-[14px] leading-[19.6px] font-medium tracking-[-0.02em] text-[#131225] shadow-[0_1px_2px_rgba(19,18,37,0.04)] ${className}`}
+      className={`inline-flex items-center gap-2.5 rounded-full border border-[#E5E5E5] bg-white px-3.5 py-1.5 text-[14px] leading-[19.6px] font-medium tracking-[-0.02em] text-[#111111] shadow-[0_1px_2px_rgba(17,17,17,0.04)] ${className}`}
     >
       <span className="relative flex h-2.5 w-2.5 items-center justify-center">
         {!prefersReducedMotion && (
           <motion.span
             aria-hidden="true"
-            className="absolute h-2.5 w-2.5 rounded-full bg-[#635BFF]"
+            className="absolute h-2.5 w-2.5 rounded-full bg-[#FF6B35]"
             animate={{
               scale: [1, 2.3],
               opacity: [0.45, 0],
@@ -61,7 +61,7 @@ export function AxStatusPill({
             }}
           />
         )}
-        <span className="relative h-2 w-2 rounded-full bg-[#635BFF]" />
+        <span className="relative h-2 w-2 rounded-full bg-[#FF6B35]" />
       </span>
       <span>{label}</span>
     </span>

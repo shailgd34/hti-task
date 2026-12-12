@@ -22,17 +22,17 @@ const AGENT_CAPSULES = [
   {
     id: "resume-agent",
     title: "HRVeda — Recruitment & screening",
-    activeColor: "#635BFF",
+    activeColor: "#FF6B35",
   },
   {
     id: "voice-agent",
     title: "HTICall — Voice screening agent",
-    activeColor: "#4F46E5",
+    activeColor: "#C2410C",
   },
   {
     id: "chat-agent",
     title: "HTIChat — WhatsApp inbox assistant",
-    activeColor: "#635BFF",
+    activeColor: "#FF6B35",
   },
 ] as const;
 
@@ -42,32 +42,32 @@ const TIMELINE_EVENTS = [
     app: "HRVeda",
     text: "Applications received · Resume screening",
     icon: FileText,
-    color: "text-[#4F46E5]",
-    bg: "bg-[#E8E5FF]",
+    color: "text-[#C2410C]",
+    bg: "bg-[#FFF5ED]",
   },
   {
     id: "ev-2",
     app: "HTICall",
     text: "Screening completed · Call completed",
     icon: PhoneCall,
-    color: "text-[#131225]",
-    bg: "bg-[#F5F5F7]",
+    color: "text-[#111111]",
+    bg: "bg-[#F4F4F5]",
   },
   {
     id: "ev-3",
     app: "HTIChat",
     text: "New conversation · Interview scheduled",
     icon: MessageCircle,
-    color: "text-[#4F46E5]",
-    bg: "bg-[#E8E5FF]",
+    color: "text-[#C2410C]",
+    bg: "bg-[#FFF5ED]",
   },
   {
     id: "ev-4",
     app: "HTICRM",
     text: "New lead · Follow-up required",
     icon: Kanban,
-    color: "text-[#52525B]",
-    bg: "bg-[#F5F5F7]",
+    color: "text-[#525252]",
+    bg: "bg-[#F4F4F5]",
   },
 ] as const;
 
@@ -189,7 +189,7 @@ export function HowItWorksAx() {
   return (
     <section
       id="how-it-works"
-      className="overflow-x-clip bg-[#F8FAFC] py-20 md:py-28 lg:py-32"
+      className="overflow-x-clip bg-[#FAFAFA] py-20 md:py-28 lg:py-32"
     >
       <ContainerV2>
         {/* Centered Header */}
@@ -199,13 +199,13 @@ export function HowItWorksAx() {
           </AxReveal>
 
           <AxReveal direction="up" distance={38} delay={0.07}>
-            <h2 className="mt-5 text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-[#131225] md:text-[48px] md:leading-[56px]">
+            <h2 className="mt-5 text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-[#111111] md:text-[48px] md:leading-[56px]">
               Get started in three simple steps.
             </h2>
           </AxReveal>
 
           <AxReveal direction="up" distance={26} delay={0.14}>
-            <p className="mx-auto mt-4 max-w-[540px] text-[16px] leading-[24px] text-[#52525B]">
+            <p className="mx-auto mt-4 max-w-[540px] text-[16px] leading-[24px] text-[#525252]">
               Start with the tools your business needs and add more as your team grows.
             </p>
           </AxReveal>
@@ -222,7 +222,7 @@ export function HowItWorksAx() {
             className="flex flex-col"
           >
             <div
-              className="relative flex h-[380px] md:h-[420px] items-center justify-center overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white p-6 shadow-[0_2px_12px_rgba(19,18,37,0.03)]"
+              className="relative flex h-[380px] md:h-[420px] items-center justify-center overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white p-6 shadow-[0_2px_12px_rgba(17,17,17,0.03)]"
               style={{
                 backgroundImage:
                   "radial-gradient(#E5E7EB 1px, transparent 1px)",
@@ -248,7 +248,7 @@ export function HowItWorksAx() {
                 />
 
                 {/* Center Hub Tile (stationary Anchor) */}
-                <div className="relative z-20 flex h-[64px] w-[64px] items-center justify-center rounded-[18px] bg-[#111111] shadow-[0_16px_32px_-8px_rgba(19,18,37,0.35)] ring-4 ring-white">
+                <div className="relative z-20 flex h-[64px] w-[64px] items-center justify-center rounded-[18px] bg-[#111111] shadow-[0_16px_32px_-8px_rgba(17,17,17,0.35)] ring-4 ring-white">
                   <HtiOneMarkV2 theme="dark" size={34} />
                 </div>
 
@@ -270,7 +270,7 @@ export function HowItWorksAx() {
                         top: "50%",
                         transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%)`,
                       }}
-                      className="absolute z-10 flex h-[58px] w-[58px] items-center justify-center rounded-[16px] border border-[#E4E4E7] bg-white shadow-[0_12px_26px_-8px_rgba(0,0,0,0.1)] will-change-transform"
+                      className="absolute z-10 flex h-[58px] w-[58px] items-center justify-center rounded-[16px] border border-[#E5E5E5] bg-white shadow-[0_12px_26px_-8px_rgba(0,0,0,0.1)] will-change-transform"
                     >
                       {node.icon}
                     </div>
@@ -280,10 +280,10 @@ export function HowItWorksAx() {
             </div>
 
             <div className="mt-5 px-1">
-              <h3 className="text-[20px] leading-[28px] font-medium tracking-[-0.02em] text-[#131225]">
+              <h3 className="text-[20px] leading-[28px] font-medium tracking-[-0.02em] text-[#111111]">
                 01. Create your account.
               </h3>
-              <p className="mt-2 text-[14px] leading-[21px] text-[#52525B]">
+              <p className="mt-2 text-[14px] leading-[21px] text-[#525252]">
                 Get started with HTI One using a single account.
               </p>
             </div>
@@ -298,7 +298,7 @@ export function HowItWorksAx() {
             className="flex flex-col"
           >
             <div
-              className="relative flex h-[380px] md:h-[420px] flex-col justify-center overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white pl-6 pt-6 pb-6 pr-0 shadow-[0_2px_12px_rgba(19,18,37,0.03)]"
+              className="relative flex h-[380px] md:h-[420px] flex-col justify-center overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white pl-6 pt-6 pb-6 pr-0 shadow-[0_2px_12px_rgba(17,17,17,0.03)]"
               style={{
                 backgroundImage:
                   "radial-gradient(#E5E7EB 1px, transparent 1px)",
@@ -323,7 +323,7 @@ export function HowItWorksAx() {
                       key={agent.id}
                       animate={{
                         x: isActive ? -6 : 0,
-                        borderColor: isActive ? "#635BFF" : "#E4E4E7",
+                        borderColor: isActive ? "#FF6B35" : "#E5E5E5",
                       }}
                       transition={{ duration: 0.35, ease: AX_EASE }}
                       className="flex items-center gap-3 rounded-l-full border border-r-0 bg-white py-2.5 pl-3 pr-6 shadow-[0_6px_16px_-6px_rgba(0,0,0,0.06)]"
@@ -331,7 +331,7 @@ export function HowItWorksAx() {
                       <span
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition-colors ${
                           isActive
-                            ? "bg-[#635BFF] text-white"
+                            ? "bg-[#FF6B35] text-white"
                             : "bg-[#A1A1AA] text-white"
                         }`}
                       >
@@ -339,7 +339,7 @@ export function HowItWorksAx() {
                       </span>
                       <span
                         className={`truncate text-[13px] font-medium transition-colors ${
-                          isActive ? "text-[#131225]" : "text-[#71717A]"
+                          isActive ? "text-[#111111]" : "text-[#737373]"
                         }`}
                       >
                         {agent.title}
@@ -354,7 +354,7 @@ export function HowItWorksAx() {
                     key={i}
                     aria-hidden="true"
                     style={{ opacity: op }}
-                    className="flex items-center gap-3 rounded-l-full border border-r-0 border-[#E4E4E7] bg-white/90 py-2.5 pl-3 pr-6"
+                    className="flex items-center gap-3 rounded-l-full border border-r-0 border-[#E5E5E5] bg-white/90 py-2.5 pl-3 pr-6"
                   >
                     <span className="h-7 w-7 shrink-0 rounded-full bg-[#E5E7EB]" />
                     <span className="h-2.5 w-36 rounded-full bg-[#F3F4F6]" />
@@ -364,10 +364,10 @@ export function HowItWorksAx() {
             </div>
 
             <div className="mt-5 px-1">
-              <h3 className="text-[20px] leading-[28px] font-medium tracking-[-0.02em] text-[#131225]">
+              <h3 className="text-[20px] leading-[28px] font-medium tracking-[-0.02em] text-[#111111]">
                 02. Choose your products.
               </h3>
-              <p className="mt-2 text-[14px] leading-[21px] text-[#52525B]">
+              <p className="mt-2 text-[14px] leading-[21px] text-[#525252]">
                 Select the tools that match your team&apos;s needs.
               </p>
             </div>
@@ -382,7 +382,7 @@ export function HowItWorksAx() {
             className="flex flex-col"
           >
             <div
-              className="relative flex h-[380px] md:h-[420px] items-end justify-end overflow-hidden rounded-[22px] border border-[#E4E4E7] bg-white pl-6 pt-10 pr-0 pb-0 shadow-[0_2px_12px_rgba(19,18,37,0.03)]"
+              className="relative flex h-[380px] md:h-[420px] items-end justify-end overflow-hidden rounded-[22px] border border-[#E5E5E5] bg-white pl-6 pt-10 pr-0 pb-0 shadow-[0_2px_12px_rgba(17,17,17,0.03)]"
               style={{
                 backgroundImage:
                   "radial-gradient(#E5E7EB 1px, transparent 1px)",
@@ -390,16 +390,16 @@ export function HowItWorksAx() {
               }}
             >
               {/* Framed Timeline Activity Card Bleed Right/Bottom */}
-              <div className="relative z-10 h-[338px] md:h-[364px] w-full rounded-tl-[18px] border-t border-l border-[#E4E4E7] bg-white p-6 shadow-[-8px_-8px_24px_rgba(19,18,37,0.03)]">
-                <div className="flex items-center gap-3 border-b border-[#E4E4E7] pb-3.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#E8E5FF] text-[#4F46E5]">
+              <div className="relative z-10 h-[338px] md:h-[364px] w-full rounded-tl-[18px] border-t border-l border-[#E5E5E5] bg-white p-6 shadow-[-8px_-8px_24px_rgba(17,17,17,0.03)]">
+                <div className="flex items-center gap-3 border-b border-[#E5E5E5] pb-3.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#FFF5ED] text-[#C2410C]">
                     <Clock size={15} />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[13px] font-semibold text-[#131225]">
+                    <div className="text-[13px] font-semibold text-[#111111]">
                       Your daily workflow
                     </div>
-                    <div className="truncate text-[11px] text-[#52525B]">
+                    <div className="truncate text-[11px] text-[#525252]">
                       Illustrative workspace timeline
                     </div>
                   </div>
@@ -409,7 +409,7 @@ export function HowItWorksAx() {
                 <div className="relative mt-4 space-y-3.5 pl-1">
                   <div
                     aria-hidden="true"
-                    className="absolute bottom-2 left-[14px] top-2 w-px bg-[#E4E4E7]"
+                    className="absolute bottom-2 left-[14px] top-2 w-px bg-[#E5E5E5]"
                   />
 
                   {TIMELINE_EVENTS.map((ev, idx) => {
@@ -430,7 +430,7 @@ export function HowItWorksAx() {
                         >
                           <Icon size={12} />
                         </span>
-                        <span className="truncate text-[12px] font-medium text-[#131225]">
+                        <span className="truncate text-[12px] font-medium text-[#111111]">
                           {ev.text}
                         </span>
                         {isCurrent && (
@@ -447,10 +447,10 @@ export function HowItWorksAx() {
             </div>
 
             <div className="mt-5 px-1">
-              <h3 className="text-[20px] leading-[28px] font-medium tracking-[-0.02em] text-[#131225]">
+              <h3 className="text-[20px] leading-[28px] font-medium tracking-[-0.02em] text-[#111111]">
                 03. Start working together.
               </h3>
-              <p className="mt-2 text-[14px] leading-[21px] text-[#52525B]">
+              <p className="mt-2 text-[14px] leading-[21px] text-[#525252]">
                 Manage your selected products from one connected workspace.
               </p>
             </div>

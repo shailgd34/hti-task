@@ -74,7 +74,7 @@ export function FaqAx() {
   return (
     <section
       id="faq"
-      className="overflow-x-clip bg-[#F8FAFC] py-16 md:py-24 lg:py-28"
+      className="overflow-x-clip bg-[#FAFAFA] py-16 md:py-24 lg:py-28"
     >
       <ContainerV2>
         {/* 2-Column Left Sticky / Right Sliding Stack matching Axnix FAQ */}
@@ -83,11 +83,11 @@ export function FaqAx() {
             <AxReveal direction="left" distance={56} className="lg:sticky lg:top-28">
               <AxStatusPill label="FAQs" />
 
-              <h2 className="mt-5 text-[34px] leading-[1.12] font-medium tracking-[-0.025em] text-[#131225] md:text-[48px] md:leading-[56px]">
+              <h2 className="mt-5 text-[34px] leading-[1.12] font-medium tracking-[-0.025em] text-[#111111] md:text-[48px] md:leading-[56px]">
                 Frequently asked questions.
               </h2>
 
-              <p className="mt-4 max-w-[380px] text-[15px] leading-[23px] text-[#52525B]">
+              <p className="mt-4 max-w-[380px] text-[15px] leading-[23px] text-[#525252]">
                 Find answers to common questions about HTI One and its products.
               </p>
             </AxReveal>
@@ -99,7 +99,7 @@ export function FaqAx() {
               return (
                 <div
                   key={item.id}
-                  className="overflow-hidden rounded-[16px] border border-[#E4E4E7] bg-white transition-colors hover:border-[#C4B5FD]"
+                  className="overflow-hidden rounded-[16px] border border-[#E5E5E5] bg-white transition-colors hover:border-[#FFD1B3]"
                 >
                   <button
                     type="button"
@@ -107,7 +107,7 @@ export function FaqAx() {
                     onClick={() => toggleItem(item.id)}
                     className="flex min-h-[56px] w-full items-center justify-between gap-4 px-5 py-4 text-left md:px-6 md:py-5 cursor-pointer"
                   >
-                    <span className="text-[16px] leading-[22px] font-medium tracking-[-0.01em] text-[#131225] md:text-[17px]">
+                    <span className="text-[16px] leading-[22px] font-medium tracking-[-0.01em] text-[#111111] md:text-[17px]">
                       {item.question}
                     </span>
                     <motion.span
@@ -117,7 +117,7 @@ export function FaqAx() {
                           : { rotate: isOpen ? 45 : 0 }
                       }
                       transition={{ duration: 0.22, ease: AX_EASE }}
-                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#4F46E5]"
+                      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[#C2410C]"
                     >
                       <Plus size={16} />
                     </motion.span>
@@ -142,7 +142,7 @@ export function FaqAx() {
                         className="overflow-hidden"
                       >
                         <div className="px-5 pb-5 pt-0 md:px-6 md:pb-6">
-                          <p className="text-[14px] leading-[22px] text-[#52525B]">
+                          <p className="text-[14px] leading-[22px] text-[#525252]">
                             {item.answer}
                           </p>
                         </div>

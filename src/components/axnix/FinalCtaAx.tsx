@@ -28,15 +28,15 @@ export function FinalCtaAx() {
   const rightCardRotate = useTransform(scrollYProgress, [0, 1], [15, 7]);
 
   return (
-    <section className="overflow-x-clip bg-[#F8FAFC] py-10 md:py-16">
+    <section className="overflow-x-clip bg-[#FAFAFA] py-10 md:py-16">
       <ContainerV2>
         {/* Full-Width Rounded-[24px] Banner with Axnix Parallax Tilted Cards + Blur Typography Reveal */}
         <div
           ref={bannerRef}
-          className="relative overflow-hidden rounded-[24px] border border-[#E4E4E7] bg-white px-6 py-16 text-center md:px-14 md:py-24"
+          className="relative overflow-hidden rounded-[24px] border border-[#E5E5E5] bg-white px-6 py-16 text-center md:px-14 md:py-24"
           style={{
             background:
-              "linear-gradient(115deg, #FFFFFF 0%, #E8E5FF 35%, #C4B5FD 65%, #818CF8 100%)",
+              "linear-gradient(115deg, #FFFFFF 0%, #FFF5ED 35%, #FFD1B3 65%, #FF9F68 100%)",
           }}
         >
           {/* Ambient breathing lime highlight matching Axnix rotated gradient Shape */}
@@ -47,7 +47,7 @@ export function FinalCtaAx() {
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               className="pointer-events-none absolute -right-12 -bottom-16 h-[320px] w-[360px] rounded-full blur-[80px]"
               style={{
-                background: "linear-gradient(270deg, #635BFF 20%, #C4B5FD 98%)",
+                background: "linear-gradient(270deg, #FF6B35 20%, #FFD1B3 98%)",
               }}
             />
           )}
@@ -62,19 +62,19 @@ export function FinalCtaAx() {
             }
             className="pointer-events-none absolute -left-8 top-12 hidden w-[210px] rounded-[20px] border border-white/80 bg-white/95 p-4 text-left shadow-[0_20px_40px_-20px_rgba(23,23,23,0.18)] will-change-transform lg:block"
           >
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-[#4F46E5]">
+            <div className="flex items-center gap-2 text-[11px] font-semibold text-[#C2410C]">
               <Sparkles size={13} />
               HRVeda · Screening
             </div>
             <div className="mt-3 flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border-4 border-[#635BFF] bg-[#F5F3FF] text-[12px] font-semibold text-[#131225]">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full border-4 border-[#FF6B35] bg-[#FFF5ED] text-[12px] font-semibold text-[#111111]">
                 AI
               </div>
               <div>
-                <div className="text-[12px] font-medium text-[#131225]">
+                <div className="text-[12px] font-medium text-[#111111]">
                   Resume screening
                 </div>
-                <div className="text-[11px] text-[#52525B]">
+                <div className="text-[11px] text-[#525252]">
                   Applications received
                 </div>
               </div>
@@ -91,22 +91,22 @@ export function FinalCtaAx() {
             }
             className="pointer-events-none absolute -right-8 bottom-8 hidden w-[225px] rounded-[20px] border border-white/60 bg-white/95 p-4 text-left shadow-[0_20px_40px_-20px_rgba(23,23,23,0.22)] will-change-transform lg:block"
           >
-            <div className="flex items-center justify-between text-[11px] font-medium text-[#52525B]">
+            <div className="flex items-center justify-between text-[11px] font-medium text-[#525252]">
               <span>HTICall · HTIChat</span>
-              <PhoneCall size={12} className="text-[#4F46E5]" />
+              <PhoneCall size={12} className="text-[#C2410C]" />
             </div>
-            <div className="mt-2 text-[15px] font-medium tracking-[-0.02em] text-[#131225]">
+            <div className="mt-2 text-[15px] font-medium tracking-[-0.02em] text-[#111111]">
               Interview scheduled
             </div>
-            <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-[#4F46E5]">
-              <CheckCircle2 size={13} className="text-[#635BFF]" />
+            <div className="mt-3 flex items-center gap-1.5 text-[11px] font-medium text-[#C2410C]">
+              <CheckCircle2 size={13} className="text-[#FF6B35]" />
               Call completed
             </div>
           </motion.div>
 
           {/* Centered Conversion Copy & CTAs with Blur Word Reveal */}
           <div className="relative z-10 mx-auto max-w-[600px]">
-            <h2 className="text-[34px] leading-[1.12] font-medium tracking-[-0.025em] text-[#131225] md:text-[48px] md:leading-[56px]">
+            <h2 className="text-[34px] leading-[1.12] font-medium tracking-[-0.025em] text-[#111111] md:text-[48px] md:leading-[56px]">
               <AxBlurRevealText
                 lines={["Bring your team and", "tools together."]}
                 stagger={0.07}
@@ -116,7 +116,7 @@ export function FinalCtaAx() {
             </h2>
 
             <AxReveal direction="up" distance={20} delay={0.18}>
-              <p className="mx-auto mt-4 max-w-[460px] text-[15px] leading-[23px] text-[#52525B]">
+              <p className="mx-auto mt-4 max-w-[460px] text-[15px] leading-[23px] text-[#525252]">
                 Start with the products your business needs and manage them from one connected platform.
               </p>
             </AxReveal>

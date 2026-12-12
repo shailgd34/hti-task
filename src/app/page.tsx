@@ -5,7 +5,7 @@ import {
   HeroV2,
 } from "@/components/v2";
 import {
-  BrandMarqueeAx,
+  ProductOverviewStripAx,
   AboutChallengeAx,
   CoreFeaturesAx,
   PlatformBentoAx,
@@ -29,7 +29,7 @@ export default function HomePage() {
         <NavbarV2 />
         <main className="flex-1">
           <HeroV2 />
-          <BrandMarqueeAx />
+          <ProductOverviewStripAx />
           <AboutChallengeAx />
           <CoreFeaturesAx />
           <PlatformBentoAx />

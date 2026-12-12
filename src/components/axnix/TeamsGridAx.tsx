@@ -90,7 +90,7 @@ export function TeamsGridAx() {
   return (
     <section
       id="solutions"
-      className="overflow-x-clip bg-[#F8FAFC] py-16 md:py-24 lg:py-28"
+      className="overflow-x-clip bg-[#FAFAFA] py-16 md:py-24 lg:py-28"
     >
       <ContainerV2>
         {/* Centered Header matching Axnix Testimonial Stagger */}
@@ -100,13 +100,13 @@ export function TeamsGridAx() {
           </AxReveal>
 
           <AxReveal direction="up" distance={34} delay={0.07}>
-            <h2 className="mt-5 text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-[#131225] md:text-[48px] md:leading-[57.6px]">
+            <h2 className="mt-5 text-[34px] leading-[1.15] font-medium tracking-[-0.02em] text-[#111111] md:text-[48px] md:leading-[57.6px]">
               Built for teams like yours.
             </h2>
           </AxReveal>
 
           <AxReveal direction="up" distance={26} delay={0.14}>
-            <p className="mx-auto mt-4 max-w-[560px] text-[16px] leading-[24px] text-[#52525B]">
+            <p className="mx-auto mt-4 max-w-[560px] text-[16px] leading-[24px] text-[#525252]">
               Whether you manage recruitment, HR, customer support or sales, HTI One brings the tools your team needs together.
             </p>
           </AxReveal>
@@ -139,34 +139,34 @@ export function TeamsGridAx() {
                   ease: AX_EASE,
                 }}
                 whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-                className={`flex flex-col justify-between rounded-[20px] border border-[#E4E4E7] bg-white p-7 transition-shadow hover:shadow-[0_14px_34px_-18px_rgba(19,18,37,0.12)] ${
+                className={`flex flex-col justify-between rounded-[20px] border border-[#E5E5E5] bg-white p-7 transition-shadow hover:shadow-[0_14px_34px_-18px_rgba(17,17,17,0.12)] ${
                   card.staggerOffset ?? ""
                 }`}
               >
                 <div>
-                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#E8E5FF] text-[#4F46E5]">
-                    <Quote size={16} className="fill-[#635BFF] text-[#635BFF]" />
+                  <div className="inline-flex h-8 w-8 items-center justify-center rounded-[8px] bg-[#FFF5ED] text-[#C2410C]">
+                    <Quote size={16} className="fill-[#FF6B35] text-[#FF6B35]" />
                   </div>
 
-                  <p className="mt-5 text-[15px] leading-[23px] tracking-[-0.01em] text-[#131225]">
+                  <p className="mt-5 text-[15px] leading-[23px] tracking-[-0.01em] text-[#111111]">
                     {card.headline}
                   </p>
-                  <p className="mt-2.5 text-[13px] leading-[19px] text-[#52525B]">
+                  <p className="mt-2.5 text-[13px] leading-[19px] text-[#525252]">
                     {card.description}
                   </p>
                 </div>
 
-                <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#E4E4E7] pt-5">
+                <div className="mt-8 flex items-center justify-between gap-4 border-t border-[#E5E5E5] pt-5">
                   <div className="min-w-0">
-                    <div className="truncate text-[14px] font-medium tracking-[-0.01em] text-[#131225]">
+                    <div className="truncate text-[14px] font-medium tracking-[-0.01em] text-[#111111]">
                       {card.role}
                     </div>
-                    <div className="mt-0.5 truncate text-[12px] text-[#52525B]">
+                    <div className="mt-0.5 truncate text-[12px] text-[#525252]">
                       {card.focus}
                     </div>
                   </div>
 
-                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#E4E4E7] bg-[#F5F5F7]">
+                  <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full border border-[#E5E5E5] bg-[#F4F4F5]">
                     <Image
                       src={card.image}
                       alt={card.imageAlt}

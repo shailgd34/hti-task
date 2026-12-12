@@ -38,10 +38,10 @@ export function HtiOneMarkV2({
   theme?: "light" | "dark";
   size?: number;
 }) {
-  const bg = theme === "light" ? "#635BFF" : "#111111";
+  const bg = theme === "light" ? "#FF6B35" : "#111111";
   const ringStroke = "#FFFFFF";
   const innerLine = "rgba(255,255,255,0.68)";
-  const accent = theme === "light" ? "#E8E5FF" : "#818CF8";
+  const accent = theme === "light" ? "#FFF5ED" : "#FF9F68";
 
   return (
     <svg
@@ -106,7 +106,7 @@ export function ProductIconV2({
 
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center border border-[#DDD6FE] bg-[#F5F3FF] text-[#4F46E5] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] ${dims}`}
+      className={`inline-flex shrink-0 items-center justify-center border border-[#FFD1B3] bg-[#FFF5ED] text-[#C2410C] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] ${dims}`}
       aria-hidden="true"
     >
       <IconComp size={iconDims} strokeWidth={1.9} />
@@ -158,15 +158,15 @@ export function ButtonV2({
 }: ButtonV2Props) {
   const variantClasses: Record<ButtonVariantV2, string> = {
     primary:
-      "bg-[#111111] text-white hover:bg-[#27272A] shadow-[0_1px_2px_rgba(19,18,37,0.08)]",
+      "bg-[#111111] text-white hover:bg-[#262626] shadow-[0_1px_2px_rgba(17,17,17,0.08)]",
     secondary:
-      "bg-[#131225] text-white hover:bg-[#27272A]",
+      "bg-[#111111] text-white hover:bg-[#262626]",
     outline:
-      "bg-white text-[#131225] border border-[#E4E4E7] hover:border-[#C4B5FD] hover:bg-[#F5F3FF]/60",
+      "bg-white text-[#111111] border border-[#E5E5E5] hover:border-[#FFD1B3] hover:bg-[#FFF5ED]/60",
     ghost:
-      "bg-transparent text-[#52525B] hover:bg-[#E8E5FF]/60 hover:text-[#131225]",
+      "bg-transparent text-[#525252] hover:bg-[#FFF5ED]/80 hover:text-[#111111]",
     inverse:
-      "bg-white text-[#131225] hover:bg-[#F5F3FF]",
+      "bg-white text-[#111111] hover:bg-[#FFF5ED]",
     "inverse-outline":
       "bg-transparent text-white border border-white/30 hover:border-white/70",
   };
@@ -180,7 +180,7 @@ export function ButtonV2({
   return (
     <button
       type={props.type ?? "button"}
-      className={`group inline-flex items-center justify-center gap-2 rounded-[30px] font-medium leading-[22.4px] transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed disabled:bg-[#E4E4E7] disabled:text-[#71717A] ${variantClasses[variant]} ${sizeClasses[size]} ${
+      className={`group inline-flex items-center justify-center gap-2 rounded-[30px] font-medium leading-[22.4px] transition-colors duration-150 cursor-pointer disabled:cursor-not-allowed disabled:bg-[#E5E5E5] disabled:text-[#737373] ${variantClasses[variant]} ${sizeClasses[size]} ${
         fullWidthMobile ? "w-full sm:w-auto" : ""
       } ${className}`}
       {...props}
@@ -220,15 +220,15 @@ export function SectionHeaderV2({
         className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-[13px] font-medium tracking-[-0.01em] ${
           dark
             ? "border-white/15 bg-white/10 text-white"
-            : "border-[#E4E4E7] bg-white text-[#131225]"
+            : "border-[#E5E5E5] bg-white text-[#111111]"
         }`}
       >
-        <span className="h-2 w-2 rounded-full bg-[#635BFF]" />
+        <span className="h-2 w-2 rounded-full bg-[#FF6B35]" />
         {eyebrow}
       </span>
       <h2
         className={`mt-4 text-[32px] leading-[1.15] font-medium tracking-[-0.02em] md:text-[48px] ${
-          dark ? "text-white" : "text-[#131225]"
+          dark ? "text-white" : "text-[#111111]"
         }`}
       >
         {heading}
@@ -236,7 +236,7 @@ export function SectionHeaderV2({
       {description && (
         <p
           className={`mt-4 text-[17px] leading-[1.6] ${
-            dark ? "text-[#A1A1AA]" : "text-[#52525B]"
+            dark ? "text-[#A1A1AA]" : "text-[#525252]"
           }`}
         >
           {description}

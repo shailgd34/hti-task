@@ -49,7 +49,7 @@ const CHANNEL_TILES: readonly ChannelTile[] = [
         />
         <path
           d="M9.1 17.4V9.8L14.9 17.2H16.6V8.4H14.8V14.7L9.8 8.3H7.4V17.4H9.1Z"
-          fill="#131225"
+          fill="#111111"
         />
       </svg>
     ),
@@ -113,12 +113,12 @@ const CHANNEL_TILES: readonly ChannelTile[] = [
   {
     id: "voice",
     label: "Voice AI",
-    node: <PhoneCall size={25} className="text-[#A78BFA]" strokeWidth={2} />,
+    node: <PhoneCall size={25} className="text-[#FF9F68]" strokeWidth={2} />,
   },
   {
     id: "pipeline",
     label: "CRM Pipeline",
-    node: <Kanban size={25} className="text-[#818CF8]" strokeWidth={2} />,
+    node: <Kanban size={25} className="text-[#FF9F68]" strokeWidth={2} />,
   },
 ];
 
@@ -128,16 +128,16 @@ export function EcosystemDarkAx() {
   return (
     <section
       aria-label="Supported communication and workflow channels"
-      className="bg-[#F8FAFC] py-12 md:py-20"
+      className="bg-[#FAFAFA] py-12 md:py-20"
     >
       <ContainerV2>
         {/* Taller Dark Architectural Fluted Panel */}
         <div
-          className="relative overflow-hidden rounded-[28px] border border-[#27273A] bg-[#0D0D14] py-20 text-white md:py-28 lg:py-36"
+          className="relative overflow-hidden rounded-[28px] border border-[#262626] bg-[#0D0D0D] py-20 text-white md:py-28 lg:py-36"
           style={{
-            backgroundColor: "#0D0D14",
+            backgroundColor: "#0D0D0D",
             backgroundImage:
-              "repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 14px), radial-gradient(ellipse at 50% 0%, #312E81 0%, #181825 45%, #0D0D14 85%)",
+              "repeating-linear-gradient(90deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 14px), radial-gradient(ellipse at 50% 0%, #431407 0%, #171717 45%, #0D0D0D 85%)",
           }}
         >
           {/* Ambient Top Indigo Sheen */}
@@ -145,14 +145,14 @@ export function EcosystemDarkAx() {
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 -top-24 h-[280px] w-[580px] -translate-x-1/2 rounded-full opacity-20 blur-[95px]"
             style={{
-              background: "linear-gradient(270deg, #635BFF 20%, #818CF8 98%)",
+              background: "linear-gradient(270deg, #FF6B35 20%, #FF9F68 98%)",
             }}
           />
 
           <AxReveal direction="up" distance={34}>
             <div className="relative z-10 mx-auto max-w-[700px] px-6 text-center">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#181825]/80 px-3.5 py-1.5 text-[12px] font-medium tracking-[-0.01em] text-[#E8E5FF]">
-                <Link2 size={13} className="text-[#A78BFA]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-[#171717]/80 px-3.5 py-1.5 text-[12px] font-medium tracking-[-0.01em] text-[#FFF5ED]">
+                <Link2 size={13} className="text-[#FF9F68]" />
                 <span>Connected platform</span>
               </span>
 
@@ -192,7 +192,7 @@ export function EcosystemDarkAx() {
                   key={`${tile.id}-${idx}`}
                   whileHover={prefersReducedMotion ? undefined : { y: -4 }}
                   transition={{ duration: 0.2 }}
-                  className="flex h-[114px] w-[114px] shrink-0 flex-col items-center justify-center gap-2.5 rounded-[22px] border border-white/10 bg-[#181825]/95 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-[#818CF8]/45 hover:bg-[#1E1B4B]/60"
+                  className="flex h-[114px] w-[114px] shrink-0 flex-col items-center justify-center gap-2.5 rounded-[22px] border border-white/10 bg-[#171717]/95 p-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-[#FF9F68]/45 hover:bg-[#431407]/45"
                 >
                   <span className="flex h-11 w-11 items-center justify-center">
                     {tile.node}

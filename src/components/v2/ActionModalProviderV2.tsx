@@ -127,28 +127,28 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[520px] rounded-[20px] border border-[#E4E4E7] bg-white p-6 md:p-8 shadow-[0_24px_60px_-12px_rgba(19,18,37,0.18)]"
+              className="relative w-full max-w-[520px] rounded-[20px] border border-[#E5E5E5] bg-white p-6 md:p-8 shadow-[0_24px_60px_-12px_rgba(19,18,37,0.18)]"
             >
               <button
                 type="button"
                 onClick={closeModal}
                 aria-label="Close modal"
-                className="absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#E4E4E7] text-[#52525B] hover:bg-[#F5F3FF] hover:text-[#131225] cursor-pointer"
+                className="absolute right-5 top-5 inline-flex h-10 w-10 items-center justify-center rounded-[10px] border border-[#E5E5E5] text-[#525252] hover:bg-[#FFF5ED] hover:text-[#111111] cursor-pointer"
               >
                 <X size={18} />
               </button>
 
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#F5F3FF] px-3 py-1 text-[12px] font-medium text-[#131225]">
-                <span className="h-2 w-2 rounded-full bg-[#635BFF]" />
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-[#FFF5ED] px-3 py-1 text-[12px] font-medium text-[#111111]">
+                <span className="h-2 w-2 rounded-full bg-[#FF6B35]" />
                 {meta.eyebrow}
               </span>
               <h3
                 id="axnix-modal-title"
-                className="mt-3 text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-[#131225]"
+                className="mt-3 text-[24px] leading-[1.2] font-medium tracking-[-0.02em] text-[#111111]"
               >
                 {meta.title}
               </h3>
-              <p className="mt-2 text-[14px] leading-[20px] text-[#52525B]">
+              <p className="mt-2 text-[14px] leading-[20px] text-[#525252]">
                 {meta.subtitle}
               </p>
 
@@ -162,7 +162,7 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
                 >
                   {mode !== "login" && (
                     <div>
-                      <label className="mb-1.5 block text-[13px] font-medium text-[#131225]">
+                      <label className="mb-1.5 block text-[13px] font-medium text-[#111111]">
                         Starting product
                       </label>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
@@ -175,8 +175,8 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
                               onClick={() => setSelectedProduct(p.id)}
                               className={`flex items-center gap-2 rounded-[10px] border px-3 py-2 text-left text-[13px] font-medium transition-colors cursor-pointer ${
                                 active
-                                  ? "border-[#635BFF] bg-[#E8E5FF] text-[#131225]"
-                                  : "border-[#E4E4E7] bg-[#F8FAFC] text-[#52525B] hover:border-[#C4B5FD]"
+                                  ? "border-[#FF6B35] bg-[#FFF5ED] text-[#111111]"
+                                  : "border-[#E5E5E5] bg-[#FAFAFA] text-[#525252] hover:border-[#FFD1B3]"
                               }`}
                             >
                               <ProductIconV2 productId={p.id} size="sm" />
@@ -193,7 +193,7 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
                       <div>
                         <label
                           htmlFor="ax-name"
-                          className="mb-1.5 block text-[13px] font-medium text-[#131225]"
+                          className="mb-1.5 block text-[13px] font-medium text-[#111111]"
                         >
                           Full name
                         </label>
@@ -204,13 +204,13 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Priya Nair"
-                          className="h-11 w-full rounded-[10px] border border-[#E4E4E7] bg-white px-3.5 text-[14px] text-[#131225] placeholder:text-[#71717A] focus:border-[#635BFF] focus:outline-none"
+                          className="h-11 w-full rounded-[10px] border border-[#E5E5E5] bg-white px-3.5 text-[14px] text-[#111111] placeholder:text-[#737373] focus:border-[#FF6B35] focus:outline-none"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="ax-company"
-                          className="mb-1.5 block text-[13px] font-medium text-[#131225]"
+                          className="mb-1.5 block text-[13px] font-medium text-[#111111]"
                         >
                           Company name
                         </label>
@@ -221,7 +221,7 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
                           value={company}
                           onChange={(e) => setCompany(e.target.value)}
                           placeholder="Meridian Staffing"
-                          className="h-11 w-full rounded-[10px] border border-[#E4E4E7] bg-white px-3.5 text-[14px] text-[#131225] placeholder:text-[#71717A] focus:border-[#635BFF] focus:outline-none"
+                          className="h-11 w-full rounded-[10px] border border-[#E5E5E5] bg-white px-3.5 text-[14px] text-[#111111] placeholder:text-[#737373] focus:border-[#FF6B35] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -230,7 +230,7 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
                   <div>
                     <label
                       htmlFor="ax-email"
-                      className="mb-1.5 block text-[13px] font-medium text-[#131225]"
+                      className="mb-1.5 block text-[13px] font-medium text-[#111111]"
                     >
                       Work email
                     </label>
@@ -241,7 +241,7 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="priya@company.in"
-                      className="h-11 w-full rounded-[10px] border border-[#E4E4E7] bg-white px-3.5 text-[14px] text-[#131225] placeholder:text-[#71717A] focus:border-[#635BFF] focus:outline-none"
+                      className="h-11 w-full rounded-[10px] border border-[#E5E5E5] bg-white px-3.5 text-[14px] text-[#111111] placeholder:text-[#737373] focus:border-[#FF6B35] focus:outline-none"
                     />
                   </div>
 
@@ -259,14 +259,14 @@ export function ActionModalProviderV2({ children }: { children: React.ReactNode 
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="mt-0.5 shrink-0 text-[#16A34A]" size={20} />
                     <div>
-                      <p className="font-semibold text-[#131225]">{meta.successTitle}</p>
-                      <p className="mt-1.5 text-[14px] leading-relaxed text-[#52525B]">
+                      <p className="font-semibold text-[#111111]">{meta.successTitle}</p>
+                      <p className="mt-1.5 text-[14px] leading-relaxed text-[#525252]">
                         {meta.successDesc}
                       </p>
                       <button
                         type="button"
                         onClick={closeModal}
-                        className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#4F46E5] hover:underline cursor-pointer"
+                        className="mt-4 inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#C2410C] hover:underline cursor-pointer"
                       >
                         Return to HTI One <ArrowRight size={15} />
                       </button>

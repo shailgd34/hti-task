@@ -22,12 +22,12 @@ const HTI_CLIENT_LOGOS: readonly ClientLogo[] = [
 export function BrandMarqueeAx() {
   return (
     <section
-      aria-label="Businesses working with High Tech Infosystems"
-      className="bg-[#F8FAFC] py-12 md:py-16"
+      aria-label="Organisations placeholder logo showcase"
+      className="bg-[#FAFAFA] py-12 md:py-16"
     >
       <ContainerV2>
         <AxReveal direction="up" distance={36}>
-          <p className="text-center text-[18px] leading-[26px] font-medium tracking-[-0.02em] text-[#52525B] md:text-[20px] md:leading-[28px]">
+          <p className="text-center text-[18px] leading-[26px] font-medium tracking-[-0.02em] text-[#525252] md:text-[20px] md:leading-[28px]">
             Organisations connected with High Tech Infosystems
           </p>
 
@@ -45,7 +45,7 @@ export function BrandMarqueeAx() {
               {[...HTI_CLIENT_LOGOS, ...HTI_CLIENT_LOGOS].map((client, idx) => (
                 <div
                   key={`${client.id}-${idx}`}
-                  className="flex h-[68px] w-[184px] shrink-0 items-center justify-center rounded-[14px] border border-[#E4E4E7] bg-white px-5 py-3 shadow-[0_1px_4px_rgba(19,18,37,0.03)] transition-all duration-200 hover:border-[#C4B5FD] hover:shadow-[0_6px_20px_rgba(99,91,255,0.08)]"
+                  className="flex h-[68px] w-[184px] shrink-0 items-center justify-center rounded-[14px] border border-[#E5E5E5] bg-white px-5 py-3 shadow-[0_1px_4px_rgba(17,17,17,0.03)] transition-all duration-200 hover:border-[#FFD1B3] hover:shadow-[0_6px_20px_rgba(255,107,53,0.09)]"
                 >
                   <img
                     src={client.src}
@@ -56,6 +56,10 @@ export function BrandMarqueeAx() {
               ))}
             </div>
           </div>
+
+          <p className="mt-4 text-center text-[11px] font-medium text-[#737373]">
+            Placeholder partner logos pending final customer confirmation
+          </p>
         </AxReveal>
       </ContainerV2>
 

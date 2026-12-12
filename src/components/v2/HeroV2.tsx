@@ -89,7 +89,7 @@ function HeroTypewriter() {
         aria-hidden="true"
         animate={{ opacity: [1, 0, 1] }}
         transition={{ duration: 0.9, repeat: Infinity, ease: "linear" }}
-        className="ml-1 inline-block h-[0.86em] w-[3px] rounded-full bg-[#635BFF]"
+        className="ml-1 inline-block h-[0.86em] w-[3px] rounded-full bg-[#FF6B35]"
       />
     </span>
   );
@@ -133,7 +133,7 @@ export function HeroV2() {
     <section
       ref={heroRef}
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-[#F8FAFC] pt-[112px] pb-16 md:pt-[134px] md:pb-24 lg:pt-[144px] lg:pb-28"
+      className="relative overflow-hidden bg-[#FAFAFA] pt-[112px] pb-12 md:pt-[134px] md:pb-12 lg:pt-[144px] lg:pb-12"
     >
       {/* Subtle luminous radial Indigo and Lavender ambient lighting (--gradient-hero) */}
       <div
@@ -141,7 +141,7 @@ export function HeroV2() {
         className="pointer-events-none absolute inset-x-0 top-0 h-[760px]"
         style={{
           background:
-            "radial-gradient(ellipse 75% 65% at 85% 5%, rgba(129, 140, 248, 0.38) 0%, rgba(196, 181, 253, 0.28) 40%, rgba(248, 250, 252, 0) 85%), radial-gradient(ellipse 55% 50% at 15% 15%, rgba(232, 229, 255, 0.55) 0%, rgba(248, 250, 252, 0) 78%)",
+            "radial-gradient(ellipse 75% 65% at 85% 5%, rgba(255, 159, 104, 0.36) 0%, rgba(255, 209, 179, 0.28) 40%, rgba(250, 250, 250, 0) 85%), radial-gradient(ellipse 55% 50% at 15% 15%, rgba(255, 245, 237, 0.65) 0%, rgba(250, 250, 250, 0) 78%)",
         }}
       />
       <motion.div
@@ -162,12 +162,12 @@ export function HeroV2() {
         className="pointer-events-none absolute -top-24 left-1/2 h-[540px] w-[960px] -translate-x-1/2 rounded-full blur-[120px] will-change-transform"
         style={{
           background:
-            "radial-gradient(ellipse at 65% 25%, #818CF8 0%, #C4B5FD 45%, transparent 80%)",
+            "radial-gradient(ellipse at 65% 25%, #FF9F68 0%, #FFD1B3 45%, transparent 80%)",
         }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#F8FAFC] to-transparent"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#FAFAFA] to-transparent"
       />
 
       <ContainerV2 className="relative z-10">
@@ -207,7 +207,7 @@ export function HeroV2() {
                   transition={{ duration: 4.2, repeat: Infinity, repeatDelay: 2.2, ease: "easeInOut" }}
                 />
               )}
-              <div className="relative flex h-12 w-12 items-center justify-center rounded-[16px] bg-gradient-to-br from-[#A78BFA] via-[#635BFF] to-[#4F46E5] shadow-[inset_0_2px_4px_rgba(255,255,255,0.65),0_8px_16px_-4px_rgba(99,91,255,0.42)]">
+              <div className="relative flex h-12 w-12 items-center justify-center rounded-[16px] bg-gradient-to-br from-[#FF9F68] via-[#FF6B35] to-[#C2410C] shadow-[inset_0_2px_4px_rgba(255,255,255,0.65),0_8px_16px_-4px_rgba(255,107,53,0.42)]">
                 <MessageCircle
                   size={23}
                   className="text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.2)]"
@@ -219,7 +219,7 @@ export function HeroV2() {
                     animate={{ scale: [1, 1.28, 1] }}
                     transition={{ duration: 1.8, repeat: Infinity }}
                   >
-                    <span className="h-2 w-2 rounded-full bg-[#635BFF]" />
+                    <span className="h-2 w-2 rounded-full bg-[#FF6B35]" />
                   </motion.span>
                 )}
               </div>
@@ -253,7 +253,7 @@ export function HeroV2() {
                   "0 20px 40px -12px rgba(23,23,23,0.12), inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1px 2px rgba(255,255,255,0.35)",
               }}
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#312E81] to-[#181825] text-[#C4B5FD] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.28),0_6px_14px_rgba(49,46,129,0.28)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#431407] to-[#171717] text-[#FFD1B3] shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.28),0_6px_14px_rgba(194,65,12,0.28)]">
                 <FileText size={19} strokeWidth={2} />
               </div>
             </div>
@@ -298,11 +298,11 @@ export function HeroV2() {
                   prefersReducedMotion ? undefined : { rotate: [0, -6, 6, -4, 0] }
                 }
                 transition={{ duration: 3.2, repeat: Infinity, repeatDelay: 1.5 }}
-                className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-gradient-to-br from-[#312E81] to-[#181825] shadow-[inset_0_1px_2px_rgba(255,255,255,0.28),0_8px_16px_rgba(49,46,129,0.3)]"
+                className="flex h-12 w-12 items-center justify-center rounded-[16px] bg-gradient-to-br from-[#431407] to-[#171717] shadow-[inset_0_1px_2px_rgba(255,255,255,0.28),0_8px_16px_rgba(194,65,12,0.3)]"
               >
                 <PhoneCall
                   size={22}
-                  className="text-[#C4B5FD]"
+                  className="text-[#FFD1B3]"
                   strokeWidth={2}
                 />
               </motion.div>
@@ -336,7 +336,7 @@ export function HeroV2() {
                   "0 20px 40px -12px rgba(23,23,23,0.12), inset 0 1.5px 1px rgba(255,255,255,0.95), inset 0 -1px 2px rgba(255,255,255,0.35)",
               }}
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#A78BFA] to-[#635BFF] text-white shadow-[inset_0_1.5px_3px_rgba(255,255,255,0.6),0_6px_14px_-4px_rgba(99,91,255,0.42)]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-[13px] bg-gradient-to-br from-[#FF9F68] to-[#FF6B35] text-white shadow-[inset_0_1.5px_3px_rgba(255,255,255,0.6),0_6px_14px_-4px_rgba(255,107,53,0.42)]">
                 <GitBranch size={19} strokeWidth={2.1} />
               </div>
             </div>
@@ -354,7 +354,7 @@ export function HeroV2() {
 
             <h1
               id="hero-heading"
-              className="text-[32px] leading-[1.1] font-medium tracking-[-0.03em] text-[#131225] sm:text-[42px] lg:text-[48px] xl:text-[54px] lg:leading-[1.08]"
+              className="text-[32px] leading-[1.1] font-medium tracking-[-0.03em] text-[#111111] sm:text-[42px] lg:text-[48px] xl:text-[54px] lg:leading-[1.08]"
               style={{ fontFamily: "var(--font-inter-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif" }}
             >
               <AxBlurRevealText
@@ -367,12 +367,12 @@ export function HeroV2() {
                 distanceY={14}
                 className="block lg:whitespace-nowrap"
               />
-              <span className="mt-1 block text-[#131225]">
+              <span className="mt-1 block text-[#111111]">
                 <HeroTypewriter />
               </span>
             </h1>
 
-            <p className="mx-auto mt-5 max-w-[580px] text-[16px] leading-[24px] text-[#52525B] md:text-[17px] md:leading-[26px]">
+            <p className="mx-auto mt-5 max-w-[580px] text-[16px] leading-[24px] text-[#525252] md:text-[17px] md:leading-[26px]">
               <AxBlurRevealText
                 lines={[
                   "Manage hiring, business calls, customer conversations, campaigns and customer relationships from one connected platform.",
@@ -408,7 +408,7 @@ export function HeroV2() {
                 variant="outline"
                 size="lg"
                 fullWidthMobile
-                className="border-[#E4E4E7] bg-white/90 backdrop-blur-sm hover:border-[#C4B5FD] hover:bg-white"
+                className="border-[#E5E5E5] bg-white/90 backdrop-blur-sm hover:border-[#FFD1B3] hover:bg-white"
                 onClick={() => openModal("book-demo")}
               >
                 Book a demo
@@ -423,7 +423,7 @@ export function HeroV2() {
                 delay: 0.34,
                 ease: AX_EASE,
               }}
-              className="mt-4 text-[13px] font-medium tracking-[-0.01em] text-[#52525B]"
+              className="mt-4 text-[13px] font-medium tracking-[-0.01em] text-[#525252]"
             >
               Five connected products. One login.
             </motion.p>
@@ -449,27 +449,27 @@ export function HeroV2() {
             className="ax-hero-scroll-frame will-change-transform"
           >
             {/* Outer frosted browser shell letting the Hero Indigo glow shine softly through */}
-            <div className="overflow-hidden rounded-[26px] border border-white/75 bg-white/35 backdrop-blur-xl shadow-[0_28px_70px_-14px_rgba(19,18,37,0.14)]">
+            <div className="overflow-hidden rounded-[26px] border border-white/75 bg-white/35 backdrop-blur-xl shadow-[0_28px_70px_-14px_rgba(17,17,17,0.14)]">
               {/* Frosted Transparent Browser Top Bar matching Axnix */}
               <div className="flex items-center justify-between gap-3 border-b border-white/40 bg-white/35 px-4 py-2.5 sm:px-5">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-1.5" aria-hidden="true">
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#131225]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#111111]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#D4D4D8]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#D4D4D8]" />
                   </div>
-                  <PanelLeft size={14} className="hidden text-[#52525B] sm:block" />
+                  <PanelLeft size={14} className="hidden text-[#525252] sm:block" />
                 </div>
 
-                <div className="flex max-w-[340px] flex-1 items-center justify-between gap-2 rounded-[10px] border border-white/60 bg-white/55 px-3 py-1 text-[12px] text-[#52525B]">
+                <div className="flex max-w-[340px] flex-1 items-center justify-between gap-2 rounded-[10px] border border-white/60 bg-white/55 px-3 py-1 text-[12px] text-[#525252]">
                   <span className="inline-flex items-center gap-1.5 truncate">
                     <Lock size={11} className="shrink-0" />
                     <span className="truncate">app.htione.in</span>
                   </span>
-                  <RotateCw size={12} className="shrink-0 text-[#52525B]" />
+                  <RotateCw size={12} className="shrink-0 text-[#525252]" />
                 </div>
 
-                <div className="hidden items-center gap-2.5 text-[#52525B] sm:flex">
+                <div className="hidden items-center gap-2.5 text-[#525252] sm:flex">
                   <Share size={13} />
                   <Plus size={14} />
                   <Copy size={13} />
@@ -477,12 +477,12 @@ export function HeroV2() {
               </div>
 
               {/* Inner Crisp App Canvas */}
-              <div className="m-2 overflow-hidden rounded-[18px] border border-[#E4E4E7] bg-white sm:m-2.5">
+              <div className="m-2 overflow-hidden rounded-[18px] border border-[#E5E5E5] bg-white sm:m-2.5">
                 {/* HTI One App Navigation Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E4E4E7] px-4 py-3 sm:px-6">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5E5E5] px-4 py-3 sm:px-6">
                   <div className="flex items-center gap-2.5">
                     <HtiOneMarkV2 theme="light" size={28} />
-                    <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#131225]">
+                    <span className="text-[16px] font-semibold tracking-[-0.02em] text-[#111111]">
                       HTI One
                     </span>
                   </div>
@@ -491,7 +491,7 @@ export function HeroV2() {
                   <div
                     role="tablist"
                     aria-label="HTI One workspace modules"
-                    className="flex items-center gap-1 overflow-x-auto rounded-full border border-[#E4E4E7] bg-[#F5F5F7] p-1 max-w-full"
+                    className="flex items-center gap-1 overflow-x-auto rounded-full border border-[#E5E5E5] bg-[#F4F4F5] p-1 max-w-full"
                   >
                     {WORKSPACE_TABS.map((tab) => {
                       const active = activeTab === tab.id;
@@ -504,15 +504,15 @@ export function HeroV2() {
                           onClick={() => setActiveTab(tab.id)}
                           className={`relative shrink-0 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
                             active
-                              ? "text-[#4F46E5]"
-                              : "text-[#52525B] hover:text-[#131225]"
+                              ? "text-[#C2410C]"
+                              : "text-[#525252] hover:text-[#111111]"
                           }`}
                         >
                           {active && (
                             <motion.span
                               layoutId="ax-hero-workspace-pill"
                               transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                              className="absolute inset-0 rounded-full bg-[#E8E5FF]"
+                              className="absolute inset-0 rounded-full bg-[#FFF5ED]"
                             />
                           )}
                           <span className="relative z-10">{tab.label}</span>
@@ -523,15 +523,15 @@ export function HeroV2() {
 
                   {/* User Profile Bar matching Axnix Reference */}
                   <div className="hidden items-center gap-2 sm:flex">
-                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#F8FAFC] text-[#52525B]">
+                    <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-[#525252]">
                       <Search size={14} />
                     </span>
-                    <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E4E4E7] bg-[#F8FAFC] text-[#52525B]">
+                    <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#E5E5E5] bg-[#FAFAFA] text-[#525252]">
                       <Bell size={14} />
-                      <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#635BFF]" />
+                      <span className="absolute right-1.5 top-1.5 h-1.5 w-1.5 rounded-full bg-[#FF6B35]" />
                     </span>
-                    <div className="flex items-center gap-2 rounded-full border border-[#E4E4E7] bg-[#F8FAFC] py-1 pl-1 pr-2.5">
-                      <div className="relative h-6 w-6 overflow-hidden rounded-full bg-[#E4E4E7]">
+                    <div className="flex items-center gap-2 rounded-full border border-[#E5E5E5] bg-[#FAFAFA] py-1 pl-1 pr-2.5">
+                      <div className="relative h-6 w-6 overflow-hidden rounded-full bg-[#E5E5E5]">
                         <Image
                           src="/assets/images/avatar-neha.jpg"
                           alt="Workspace Admin profile"
@@ -541,14 +541,14 @@ export function HeroV2() {
                         />
                       </div>
                       <div className="text-left leading-tight">
-                        <span className="block text-[11px] font-semibold text-[#131225]">
+                        <span className="block text-[11px] font-semibold text-[#111111]">
                           Workspace Admin
                         </span>
-                        <span className="block text-[10px] text-[#52525B]">
+                        <span className="block text-[10px] text-[#525252]">
                           Shared workspace
                         </span>
                       </div>
-                      <ChevronDown size={12} className="text-[#52525B]" />
+                      <ChevronDown size={12} className="text-[#525252]" />
                     </div>
                   </div>
                 </div>
@@ -567,17 +567,17 @@ export function HeroV2() {
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                          <h2 className="text-[20px] font-medium tracking-[-0.02em] text-[#131225] sm:text-[24px]">
+                          <h2 className="text-[20px] font-medium tracking-[-0.02em] text-[#111111] sm:text-[24px]">
                             Workspace Overview
                           </h2>
-                          <p className="mt-0.5 text-[13px] text-[#52525B]">
+                          <p className="mt-0.5 text-[13px] text-[#525252]">
                             Illustrative view of your connected HTI One workspace.
                           </p>
                         </div>
                         <button
                           type="button"
                           onClick={() => openModal("start-free")}
-                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111111] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#27272A] cursor-pointer"
+                          className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#111111] px-4 text-[12px] font-medium text-white transition-colors hover:bg-[#262626] cursor-pointer"
                         >
                           <Plus size={13} />
                           <span>Create Workflow</span>
@@ -587,25 +587,25 @@ export function HeroV2() {
                       {/* Two Balanced Dashboard Cards matching media_1797101264579_8ac58b88.jpg */}
                       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-12">
                         {/* Left Card: Workspace Activity Overview + Indigo Area Curve + Floating Callout */}
-                        <div className="rounded-[16px] border border-[#E4E4E7] bg-[#F8FAFC] p-4 sm:p-5 lg:col-span-7">
+                        <div className="rounded-[16px] border border-[#E5E5E5] bg-[#FAFAFA] p-4 sm:p-5 lg:col-span-7">
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[14px] font-semibold text-[#131225]">
+                            <span className="text-[14px] font-semibold text-[#111111]">
                               Your daily workflow
                             </span>
-                            <span className="inline-flex items-center gap-1 rounded-[8px] border border-[#E4E4E7] bg-white px-2.5 py-1 text-[11px] font-medium text-[#52525B]">
+                            <span className="inline-flex items-center gap-1 rounded-[8px] border border-[#E5E5E5] bg-white px-2.5 py-1 text-[11px] font-medium text-[#525252]">
                               Illustrative view <ChevronDown size={11} />
                             </span>
                           </div>
 
-                          <div className="relative mt-4 h-[175px] w-full rounded-[12px] border border-[#E4E4E7] bg-white p-3">
+                          <div className="relative mt-4 h-[175px] w-full rounded-[12px] border border-[#E5E5E5] bg-white p-3">
                             {/* Floating Stage Tooltip Box matching Axnix card callout */}
-                            <div className="absolute left-6 top-3 z-10 rounded-[10px] border border-[#E4E4E7] bg-white px-3 py-1.5 shadow-[0_6px_18px_rgba(19,18,37,0.06)]">
-                              <div className="text-[10px] text-[#52525B]">
+                            <div className="absolute left-6 top-3 z-10 rounded-[10px] border border-[#E5E5E5] bg-white px-3 py-1.5 shadow-[0_6px_18px_rgba(17,17,17,0.06)]">
+                              <div className="text-[10px] text-[#525252]">
                                 Connected workflow · HRVeda → HTICall
                               </div>
-                              <div className="mt-0.5 flex items-center gap-1.5 text-[12px] font-semibold text-[#131225]">
+                              <div className="mt-0.5 flex items-center gap-1.5 text-[12px] font-semibold text-[#111111]">
                                 <span>Screening completed</span>
-                                <span className="inline-flex items-center gap-1 rounded-full bg-[#E8E5FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#4F46E5]">
+                                <span className="inline-flex items-center gap-1 rounded-full bg-[#FFF5ED] px-1.5 py-0.5 text-[10px] font-semibold text-[#C2410C]">
                                   ● Less manual work
                                 </span>
                               </div>
@@ -620,8 +620,8 @@ export function HeroV2() {
                             >
                               <defs>
                                 <linearGradient id="axHeroArea" x1="0" y1="0" x2="0" y2="1">
-                                  <stop offset="0%" stopColor="#818CF8" stopOpacity="0.38" />
-                                  <stop offset="100%" stopColor="#818CF8" stopOpacity="0.02" />
+                                  <stop offset="0%" stopColor="#FF9F68" stopOpacity="0.38" />
+                                  <stop offset="100%" stopColor="#FF9F68" stopOpacity="0.02" />
                                 </linearGradient>
                               </defs>
                               <path
@@ -630,30 +630,30 @@ export function HeroV2() {
                               />
                               <path
                                 d="M10 120 L 55 112 L 95 118 L 135 92 L 175 104 L 220 74 L 265 96 L 315 80 L 365 90 L 420 58 L 465 48 L 510 30"
-                                stroke="#635BFF"
+                                stroke="#FF6B35"
                                 strokeWidth="2.2"
                                 strokeLinejoin="round"
                               />
-                              <line x1="220" y1="74" x2="220" y2="135" stroke="#818CF8" strokeWidth="1" strokeDasharray="3 3" />
-                              <circle cx="220" cy="74" r="5" fill="#635BFF" stroke="#FFFFFF" strokeWidth="2" />
+                              <line x1="220" y1="74" x2="220" y2="135" stroke="#FF9F68" strokeWidth="1" strokeDasharray="3 3" />
+                              <circle cx="220" cy="74" r="5" fill="#FF6B35" stroke="#FFFFFF" strokeWidth="2" />
                             </svg>
                           </div>
 
                           {/* Compact Connected Daily Log Strip */}
                           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                            <div className="flex items-center justify-between rounded-[10px] border border-[#E4E4E7] bg-white px-3 py-2 text-[12px]">
-                              <span className="truncate font-medium text-[#131225]">
+                            <div className="flex items-center justify-between rounded-[10px] border border-[#E5E5E5] bg-white px-3 py-2 text-[12px]">
+                              <span className="truncate font-medium text-[#111111]">
                                 Applications received · HRVeda
                               </span>
-                              <span className="shrink-0 rounded-full bg-[#E8E5FF] px-2 py-0.5 text-[10px] font-semibold text-[#4F46E5]">
+                              <span className="shrink-0 rounded-full bg-[#FFF5ED] px-2 py-0.5 text-[10px] font-semibold text-[#C2410C]">
                                 Resume screening
                               </span>
                             </div>
-                            <div className="flex items-center justify-between rounded-[10px] border border-[#E4E4E7] bg-white px-3 py-2 text-[12px]">
-                              <span className="truncate font-medium text-[#131225]">
+                            <div className="flex items-center justify-between rounded-[10px] border border-[#E5E5E5] bg-white px-3 py-2 text-[12px]">
+                              <span className="truncate font-medium text-[#111111]">
                                 Incoming call · HTICall
                               </span>
-                              <span className="shrink-0 rounded-full bg-[#E8E5FF] px-2 py-0.5 text-[10px] font-semibold text-[#4F46E5]">
+                              <span className="shrink-0 rounded-full bg-[#FFF5ED] px-2 py-0.5 text-[10px] font-semibold text-[#C2410C]">
                                 Call completed
                               </span>
                             </div>
@@ -661,16 +661,16 @@ export function HeroV2() {
                         </div>
 
                         {/* Right Card: Connected Platform Overview Gauge */}
-                        <div className="flex flex-col justify-between rounded-[16px] border border-[#E4E4E7] bg-[#F8FAFC] p-4 sm:p-5 lg:col-span-5">
+                        <div className="flex flex-col justify-between rounded-[16px] border border-[#E5E5E5] bg-[#FAFAFA] p-4 sm:p-5 lg:col-span-5">
                           <div className="flex items-center justify-between">
-                            <span className="text-[14px] font-semibold text-[#131225]">
+                            <span className="text-[14px] font-semibold text-[#111111]">
                               Connected Platform
                             </span>
-                            <MoreVertical size={14} className="text-[#52525B]" />
+                            <MoreVertical size={14} className="text-[#525252]" />
                           </div>
 
                           {/* Semicircle Gauge with Electric Indigo Gradient + Hatched Tail */}
-                          <div className="relative mx-auto mt-3 flex w-full max-w-[270px] flex-col items-center justify-center rounded-[12px] border border-[#E4E4E7] bg-white px-4 pt-5 pb-4">
+                          <div className="relative mx-auto mt-3 flex w-full max-w-[270px] flex-col items-center justify-center rounded-[12px] border border-[#E5E5E5] bg-white px-4 pt-5 pb-4">
                             <svg
                               viewBox="0 0 220 120"
                               fill="none"
@@ -699,23 +699,23 @@ export function HeroV2() {
                               {/* Bright green primary segment */}
                               <path
                                 d="M 24 108 A 86 86 0 0 1 116 22"
-                                stroke="#635BFF"
+                                stroke="#FF6B35"
                                 strokeWidth="22"
                                 strokeLinecap="round"
                               />
                               {/* Deep sage secondary segment */}
                               <path
                                 d="M 118 22 A 86 86 0 0 1 162 42"
-                                stroke="#A78BFA"
+                                stroke="#FF9F68"
                                 strokeWidth="22"
                                 strokeLinecap="round"
                               />
                             </svg>
                             <div className="-mt-11 text-center">
-                              <span className="block text-[34px] leading-none font-semibold tracking-[-0.03em] text-[#131225]">
+                              <span className="block text-[34px] leading-none font-semibold tracking-[-0.03em] text-[#111111]">
                                 5
                               </span>
-                              <span className="mt-1 block text-[11px] font-medium text-[#52525B]">
+                              <span className="mt-1 block text-[11px] font-medium text-[#525252]">
                                 Connected products · Illustrative
                               </span>
                             </div>
@@ -728,12 +728,12 @@ export function HeroV2() {
                             ].map((row) => (
                               <div
                                 key={row.name}
-                                className="flex items-center justify-between rounded-[10px] border border-[#E4E4E7] bg-white px-3 py-2 text-[12px]"
+                                className="flex items-center justify-between rounded-[10px] border border-[#E5E5E5] bg-white px-3 py-2 text-[12px]"
                               >
-                                <span className="font-medium text-[#131225]">
+                                <span className="font-medium text-[#111111]">
                                   {row.name}
                                 </span>
-                                <span className="text-[11px] font-medium text-[#4F46E5]">
+                                <span className="text-[11px] font-medium text-[#C2410C]">
                                   {row.status}
                                 </span>
                               </div>
@@ -754,26 +754,26 @@ export function HeroV2() {
                           <div className="flex items-center gap-2.5">
                             <ProductIconV2 productId={mod.id} size="md" />
                             <div>
-                              <h2 className="text-[20px] font-semibold text-[#131225]">
+                              <h2 className="text-[20px] font-semibold text-[#111111]">
                                 {mod.name}
                               </h2>
-                              <p className="text-[12px] text-[#52525B]">
+                              <p className="text-[12px] text-[#525252]">
                                 {mod.category}
                               </p>
                             </div>
                           </div>
-                          <p className="mt-3 text-[14px] leading-[21px] text-[#52525B]">
+                          <p className="mt-3 text-[14px] leading-[21px] text-[#525252]">
                             {mod.summary}
                           </p>
                           <ul className="mt-4 space-y-2">
                             {mod.highlights.map((h) => (
                               <li
                                 key={h}
-                                className="flex items-center gap-2 text-[13px] font-medium text-[#131225]"
+                                className="flex items-center gap-2 text-[13px] font-medium text-[#111111]"
                               >
                                 <CheckCircle2
                                   size={14}
-                                  className="shrink-0 text-[#4F46E5]"
+                                  className="shrink-0 text-[#C2410C]"
                                 />
                                 <span>{h}</span>
                               </li>
@@ -781,12 +781,12 @@ export function HeroV2() {
                           </ul>
                         </div>
 
-                        <div className="rounded-[14px] border border-[#E4E4E7] bg-[#F8FAFC] p-4 md:col-span-7">
-                          <div className="flex items-center justify-between border-b border-[#E4E4E7] pb-3">
-                            <span className="text-[13px] font-semibold text-[#131225]">
+                        <div className="rounded-[14px] border border-[#E5E5E5] bg-[#FAFAFA] p-4 md:col-span-7">
+                          <div className="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
+                            <span className="text-[13px] font-semibold text-[#111111]">
                               {mod.name} Workspace Capabilities
                             </span>
-                            <span className="rounded-full bg-[#E8E5FF] px-2.5 py-0.5 text-[11px] font-medium text-[#4F46E5] border border-[#DDD6FE]">
+                            <span className="rounded-full bg-[#FFF5ED] px-2.5 py-0.5 text-[11px] font-medium text-[#C2410C] border border-[#FFD1B3]">
                               Connected to HTI One
                             </span>
                           </div>
@@ -794,16 +794,16 @@ export function HeroV2() {
                             {mod.megaLinks.map((cap, idx) => (
                               <div
                                 key={cap}
-                                className="rounded-[10px] border border-[#E4E4E7] bg-white p-3"
+                                className="rounded-[10px] border border-[#E5E5E5] bg-white p-3"
                               >
-                                <p className="text-[12px] font-semibold text-[#131225]">
+                                <p className="text-[12px] font-semibold text-[#111111]">
                                   {cap}
                                 </p>
-                                <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[#52525B]">
+                                <p className="mt-1 flex items-center gap-1.5 text-[11px] text-[#525252]">
                                   {idx === 0 ? (
-                                    <FileText size={12} className="text-[#635BFF]" />
+                                    <FileText size={12} className="text-[#FF6B35]" />
                                   ) : (
-                                    <Calendar size={12} className="text-[#635BFF]" />
+                                    <Calendar size={12} className="text-[#FF6B35]" />
                                   )}
                                   Shared workspace module
                                 </p>
@@ -821,10 +821,6 @@ export function HeroV2() {
             </div>
           </div>
           </motion.div>
-
-          <p className="mt-3 text-center text-[12px] text-[#71717A]">
-            Illustrative HTI One workspace preview · Interface built with React components
-          </p>
         </div>
       </ContainerV2>
     </section>
