@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+npm run build
+test -d .next
+test -f .next/standalone/server.js
+mkdir -p .next/standalone/.next
+cp -r public .next/standalone/ 2>/dev/null || true
+cp -r .next/static .next/standalone/.next/ 2>/dev/null || true
+exec figma make deploy --build-dir .next
