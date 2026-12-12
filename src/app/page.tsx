@@ -1,38 +1,47 @@
 import React from "react";
 import {
-  ActionModalProvider,
-  SiteHeader,
-  HeroSection,
-  ProductSuiteSection,
-  WorkflowAutomationSection,
-  SolutionsSection,
-  AdminConsoleSection,
-  PricingSection,
-  FaqSection,
-  ConversionSection,
-  SiteFooter,
-} from "@/components/sections";
+  ActionModalProviderV2,
+  NavbarV2,
+  HeroV2,
+} from "@/components/v2";
+import {
+  BrandMarqueeAx,
+  AboutChallengeAx,
+  CoreFeaturesAx,
+  PlatformBentoAx,
+  EcosystemDarkAx,
+  HowItWorksAx,
+  PricingAx,
+  TeamsGridAx,
+  FaqAx,
+  FinalCtaAx,
+  FooterAx,
+} from "@/components/axnix";
 
 /**
- * HTI One — Complete Editorial B2B SaaS Landing Page
+ * HTI One — Complete Axnix-Inspired SaaS Landing Page
+ * Previous Forest + Lime design remains preserved at /v1.
  */
 export default function HomePage() {
   return (
-    <ActionModalProvider>
-      <div className="flex min-h-screen flex-col">
-        <SiteHeader />
+    <ActionModalProviderV2>
+      <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--foreground)]">
+        <NavbarV2 />
         <main className="flex-1">
-          <HeroSection />
-          <ProductSuiteSection />
-          <WorkflowAutomationSection />
-          <SolutionsSection />
-          <AdminConsoleSection />
-          <PricingSection />
-          <FaqSection />
-          <ConversionSection />
+          <HeroV2 />
+          <BrandMarqueeAx />
+          <AboutChallengeAx />
+          <CoreFeaturesAx />
+          <PlatformBentoAx />
+          <EcosystemDarkAx />
+          <HowItWorksAx />
+          <PricingAx />
+          <TeamsGridAx />
+          <FaqAx />
+          <FinalCtaAx />
         </main>
-        <SiteFooter />
+        <FooterAx />
       </div>
-    </ActionModalProvider>
+    </ActionModalProviderV2>
   );
 }

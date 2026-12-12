@@ -1,89 +1,189 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   HTI One Design System Tokens
-   Color allocation target: ~70% light neutral, ~20% forest green, ~10% lime/semantic accent
+   HTI One — Electric Indigo & Lavender Global Design System Tokens
    ========================================================================== */
 
 :root {
-  /* Brand & Forest Surfaces */
+  /* === Core Electric Indigo & Lavender Palette === */
+  --primary-50: #F5F3FF;
+  --primary-100: #E8E5FF;
+  --primary-200: #DDD6FE;
+  --primary-300: #C4B5FD;
+  --primary-400: #A78BFA;
+  --primary-500: #818CF8;
+  --primary-600: #635BFF;
+  --primary-700: #4F46E5;
+  --primary-800: #3730A3;
+  --primary-900: #312E81;
+
+  --brand-primary: #635BFF;
+  --brand-hover: #4F46E5;
+  --brand-light: #E8E5FF;
+  --brand-glow: #818CF8;
+  --brand-lavender: #C4B5FD;
+
+  --background: #F8FAFC;
+  --background-secondary: #F5F5F7;
+  --surface: #FFFFFF;
+
+  --foreground: #131225;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --border: #E4E4E7;
+
+  --button-primary: #111111;
+  --button-primary-hover: #27272A;
+
+  --dark-background: #0D0D14;
+  --dark-surface: #181825;
+
+  --gradient-hero: radial-gradient(
+    ellipse at 85% 5%,
+    #818CF8 0%,
+    #C4B5FD 40%,
+    #F8FAFC 85%
+  );
+
+  --gradient-product: linear-gradient(
+    145deg,
+    #F5F3FF 0%,
+    #C4B5FD 55%,
+    #818CF8 100%
+  );
+
+  --gradient-dark: radial-gradient(
+    ellipse at 50% 0%,
+    #312E81 0%,
+    #181825 45%,
+    #0D0D14 85%
+  );
+
+  --gradient-cta: linear-gradient(
+    115deg,
+    #FFFFFF 0%,
+    #E8E5FF 35%,
+    #C4B5FD 65%,
+    #818CF8 100%
+  );
+
+  /* === Unified Theme Aliases === */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--background-secondary);
+  --color-surface-glass: rgba(255, 255, 255, 0.45);
+
+  --color-primary: var(--button-primary);
+  --color-primary-hover: var(--button-primary-hover);
+  --color-secondary: var(--surface);
+  --color-accent: var(--brand-primary);
+  --color-accent-soft: var(--brand-light);
+  --color-accent-fg: var(--brand-hover);
+
+  --color-heading: var(--foreground);
+  --color-body-text: var(--text-secondary);
+  --color-muted-text: var(--text-muted);
+  --color-border: var(--border);
+  --color-border-strong: #D4D4D8;
+  --color-focus-ring: var(--brand-primary);
+
+  --gradient-brand: var(--gradient-product);
+
+  /* === Shadows === */
+  --shadow-xs: 0 1px 2px rgba(19, 18, 37, 0.04);
+  --shadow-sm: 0 2px 10px rgba(19, 18, 37, 0.05);
+  --shadow-md: 0 8px 28px rgba(19, 18, 37, 0.07);
+  --shadow-lg: 0 24px 60px -12px rgba(19, 18, 37, 0.12);
+  --shadow-focus: 0 0 0 3px rgba(99, 91, 255, 0.22);
+
+  /* === Semantic Compatibility Aliases === */
+  --bg-page: var(--background);
+  --bg-surface: var(--surface);
+  --bg-subtle: var(--background-secondary);
+  --bg-secondary: var(--background);
+  --bg-dark: var(--dark-background);
+  --text-heading: var(--foreground);
+  --text-body: var(--text-secondary);
+  --text-muted: var(--text-muted);
+  --text-inverse: #FFFFFF;
+  --border-default: var(--border);
+  --border-strong: #D4D4D8;
+  --border-focus: var(--brand-primary);
+
+  /* === Legacy v1 Tokens (preserved strictly for /v1, /login, /design-system) === */
   --hti-forest: #12372A;
   --hti-deep-forest: #0B241B;
   --hti-forest-border: #1F493A;
   --hti-forest-surface-elevated: #174334;
-
-  /* Controlled Accents */
   --hti-lime: #D4F478;
   --hti-lime-hover: #C5E765;
-
-  /* Light Neutral Surfaces */
   --hti-bg-main: #F6F7F2;
   --hti-bg-white: #FFFFFF;
   --hti-bg-secondary: #EDF1E8;
-
-  /* Text Hierarchy */
   --hti-text-primary: #18241D;
   --hti-text-secondary: #59665E;
   --hti-text-on-forest: #F6F7F2;
   --hti-text-on-forest-muted: #B7C6BC;
   --hti-text-on-lime: #0B241B;
-
-  /* Borders */
   --hti-border: #DFE5DC;
   --hti-border-strong: #C7D0C3;
-
-  /* Semantic Feedback */
   --hti-success: #247A4D;
   --hti-success-surface: #E8F4ED;
   --hti-warning: #B7791F;
   --hti-warning-surface: #FAF3E4;
   --hti-error: #B42318;
   --hti-error-surface: #FDECEC;
-
-  /* Layout & 8-pt Spacing */
   --hti-max-width: 1240px;
   --hti-gutter: 24px;
   --hti-mobile-padding-x: 20px;
-  --hti-section-space-mobile: 72px;
-  --hti-section-space-desktop: 120px;
-
-  /* Radius System */
   --hti-radius-badge: 6px;
   --hti-radius-button: 10px;
   --hti-radius-input: 10px;
   --hti-radius-card: 16px;
   --hti-radius-card-lg: 20px;
   --hti-radius-container: 24px;
-
-  /* Controlled Shadows */
   --hti-shadow-xs: 0 1px 2px rgba(11, 36, 27, 0.04);
-  --hti-shadow-sm: 0 2px 8px rgba(11, 36, 27, 0.05), 0 1px 2px rgba(11, 36, 27, 0.04);
-  --hti-shadow-md: 0 12px 32px rgba(11, 36, 27, 0.06), 0 2px 6px rgba(11, 36, 27, 0.04);
-  --hti-shadow-lg: 0 24px 48px rgba(11, 36, 27, 0.08), 0 4px 12px rgba(11, 36, 27, 0.04);
+  --hti-shadow-sm: 0 2px 8px rgba(11, 36, 27, 0.05);
+  --hti-shadow-md: 0 12px 32px rgba(11, 36, 27, 0.06);
+  --hti-shadow-lg: 0 24px 48px rgba(11, 36, 27, 0.08);
 }
 
 @theme inline {
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-light: var(--brand-light);
+  --color-brand-glow: var(--brand-glow);
+  --color-brand-lavender: var(--brand-lavender);
+  --color-ax-bg: var(--background);
+  --color-ax-surface: var(--surface);
+  --color-ax-muted: var(--background-secondary);
+  --color-ax-primary: var(--button-primary);
+  --color-ax-primary-hover: var(--button-primary-hover);
+  --color-ax-accent: var(--brand-primary);
+  --color-ax-heading: var(--foreground);
+  --color-ax-body: var(--text-secondary);
+  --color-ax-muted-text: var(--text-muted);
+  --color-ax-border: var(--border);
+  --color-ax-border-strong: var(--border-strong);
+
+  /* Legacy v1 Tailwind aliases */
   --color-forest: var(--hti-forest);
   --color-deep-forest: var(--hti-deep-forest);
   --color-forest-border: var(--hti-forest-border);
   --color-forest-elevated: var(--hti-forest-surface-elevated);
-
   --color-lime: var(--hti-lime);
   --color-lime-hover: var(--hti-lime-hover);
-
   --color-bg-main: var(--hti-bg-main);
   --color-bg-white: var(--hti-bg-white);
   --color-bg-secondary: var(--hti-bg-secondary);
-
   --color-text-primary: var(--hti-text-primary);
   --color-text-secondary: var(--hti-text-secondary);
   --color-text-on-forest: var(--hti-text-on-forest);
   --color-text-on-forest-muted: var(--hti-text-on-forest-muted);
   --color-text-on-lime: var(--hti-text-on-lime);
-
   --color-border-default: var(--hti-border);
   --color-border-strong: var(--hti-border-strong);
-
   --color-success: var(--hti-success);
   --color-success-surface: var(--hti-success-surface);
   --color-warning: var(--hti-warning);
@@ -91,158 +191,117 @@
   --color-error: var(--hti-error);
   --color-error-surface: var(--hti-error-surface);
 
-  --font-heading: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-sans: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-inter-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-newsreader), Georgia, Cambria, serif;
 }
 
 html {
-  background-color: var(--hti-bg-main);
-  color: var(--hti-text-primary);
+  background-color: var(--color-background);
+  color: var(--color-heading);
   overflow-x: clip;
   scroll-behavior: smooth;
 }
 
 body {
-  background-color: var(--hti-bg-main);
-  color: var(--hti-text-primary);
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-heading);
+  font-family: var(--font-inter-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.5;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Editorial Typography Scale (Mobile-first -> Desktop >= 768px) */
-.type-display {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 42px;
-  line-height: 1.1;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-}
-
-.type-h1 {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 40px;
-  line-height: 1.12;
+/* ==========================================================================
+   Axnix-Inspired Typography Utilities
+   ========================================================================== */
+.ax-hero-title {
+  font-family: var(--font-inter-display), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-size: 38px;
+  line-height: 1;
   font-weight: 500;
   letter-spacing: -0.03em;
-}
-
-.type-h2 {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 32px;
-  line-height: 1.18;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-
-.type-h3 {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 24px;
-  line-height: 1.28;
-  font-weight: 500;
-  letter-spacing: -0.015em;
-}
-
-.type-h4 {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 18px;
-  line-height: 1.35;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.type-body-lg {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
-  font-weight: 400;
-}
-
-.type-body {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 16px;
-  line-height: 1.6;
-  font-weight: 400;
-}
-
-.type-small {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 14px;
-  line-height: 1.5;
-  font-weight: 400;
-}
-
-.type-eyebrow {
-  font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif;
-  font-size: 12px;
-  line-height: 1.4;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: var(--color-heading);
 }
 
 @media (min-width: 768px) {
-  .type-display {
-    font-size: 72px;
-    line-height: 1.08;
-    letter-spacing: -0.045em;
-  }
-
-  .type-h1 {
-    font-size: 64px;
-    line-height: 1.1;
-    letter-spacing: -0.035em;
-  }
-
-  .type-h2 {
+  .ax-hero-title {
     font-size: 48px;
-    line-height: 1.15;
-    letter-spacing: -0.03em;
-  }
-
-  .type-h3 {
-    font-size: 28px;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-  }
-
-  .type-h4 {
-    font-size: 20px;
-    line-height: 1.35;
-    letter-spacing: -0.01em;
-  }
-
-  .type-body-lg {
-    font-size: 18px;
-    line-height: 1.65;
+    line-height: 1;
   }
 }
 
-/* Focus ring consistency for accessibility */
+@media (min-width: 1024px) {
+  .ax-hero-title {
+    font-size: 64px;
+    line-height: 1;
+  }
+}
+
+/* Hover roll micro-interaction extracted from Axnix header/CTA buttons */
+.ax-roll-group {
+  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  line-height: 1.4;
+}
+.ax-roll-primary {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ax-roll-clone {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group:hover .ax-roll-primary,
+.group:focus-visible .ax-roll-primary {
+  transform: translateY(-100%);
+}
+.group:hover .ax-roll-clone,
+.group:focus-visible .ax-roll-clone {
+  transform: translateY(-100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ax-roll-primary,
+  .ax-roll-clone {
+    transition: none;
+  }
+  .group:hover .ax-roll-primary,
+  .group:hover .ax-roll-clone,
+  .group:focus-visible .ax-roll-primary,
+  .group:focus-visible .ax-roll-clone {
+    transform: none;
+  }
+}
+
 :focus-visible {
-  outline: 2px solid var(--hti-forest);
+  outline: 2px solid var(--color-focus-ring);
   outline-offset: 2px;
+  box-shadow: var(--shadow-focus);
 }
 
-/* Warm-neutral editorial color grading for authentic workplace photography */
-.hti-photo-grade {
-  filter: saturate(0.84) contrast(1.03) sepia(0.08);
-}
-
-/* Subtle architectural dot matrix surface */
-.hti-dot-matrix {
-  background-image: radial-gradient(rgba(18, 55, 42, 0.11) 1px, transparent 1px);
-  background-size: 20px 20px;
-}
-
-/* Subtle 1px hairline architectural grid */
-.hti-grid-lines {
-  background-image:
-    linear-gradient(to right, rgba(18, 55, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(18, 55, 42, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Legacy v1 typography (preserved strictly for /v1 route) */
+.theme-v1 { font-family: var(--font-general-sans), ui-sans-serif, system-ui, sans-serif; }
+.type-display { font-family: var(--font-general-sans), sans-serif; font-size: 42px; line-height: 1.1; font-weight: 500; letter-spacing: -0.035em; }
+.type-h1 { font-family: var(--font-general-sans), sans-serif; font-size: 40px; line-height: 1.12; font-weight: 500; letter-spacing: -0.03em; }
+.type-h2 { font-family: var(--font-general-sans), sans-serif; font-size: 32px; line-height: 1.18; font-weight: 500; letter-spacing: -0.025em; }
+.type-h3 { font-family: var(--font-general-sans), sans-serif; font-size: 24px; line-height: 1.28; font-weight: 500; letter-spacing: -0.015em; }
+.type-h4 { font-family: var(--font-general-sans), sans-serif; font-size: 18px; line-height: 1.35; font-weight: 500; letter-spacing: -0.01em; }
+.type-body-lg { font-family: var(--font-general-sans), sans-serif; font-size: 17px; line-height: 1.65; font-weight: 400; }
+.type-body { font-family: var(--font-general-sans), sans-serif; font-size: 16px; line-height: 1.6; font-weight: 400; }
+.type-small { font-family: var(--font-general-sans), sans-serif; font-size: 14px; line-height: 1.5; font-weight: 400; }
+.type-eyebrow { font-family: var(--font-general-sans), sans-serif; font-size: 12px; line-height: 1.4; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+@media (min-width: 768px) {
+  .type-display { font-size: 72px; line-height: 1.08; letter-spacing: -0.045em; }
+  .type-h1 { font-size: 64px; line-height: 1.1; letter-spacing: -0.035em; }
+  .type-h2 { font-size: 48px; line-height: 1.15; letter-spacing: -0.03em; }
+  .type-h3 { font-size: 28px; line-height: 1.3; letter-spacing: -0.02em; }
+  .type-h4 { font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+  .type-body-lg { font-size: 18px; line-height: 1.65; }
 }

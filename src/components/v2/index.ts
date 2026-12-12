@@ -1,0 +1,18 @@
+export { ActionModalProviderV2, useActionModalV2 } from "./ActionModalProviderV2";
+export { NavbarV2 } from "./NavbarV2";
+export { HeroV2 } from "./HeroV2";
+export { ProblemSectionV2 } from "./ProblemSectionV2";
+export { EcosystemTabsSectionV2 } from "./EcosystemTabsSectionV2";
+export { HrVedaSectionV2 } from "./HrVedaSectionV2";
+export { HtiCallSectionV2 } from "./HtiCallSectionV2";
+export { HtiChatSectionV2 } from "./HtiChatSectionV2";
+export { HtiOmniSectionV2 } from "./HtiOmniSectionV2";
+export { HtiCrmSectionV2 } from "./HtiCrmSectionV2";
+export { ConnectedWorkflowSectionV2 } from "./ConnectedWorkflowSectionV2";
+export { BusinessSolutionsSectionV2 } from "./BusinessSolutionsSectionV2";
+export { UnifiedWorkspaceSectionV2 } from "./UnifiedWorkspaceSectionV2";
+export { TrustCompanySectionV2 } from "./TrustCompanySectionV2";
+export { PricingSectionV2 } from "./PricingSectionV2";
+export { FaqSectionV2 } from "./FaqSectionV2";
+export { FinalCtaSectionV2 } from "./FinalCtaSectionV2";
+export { FooterV2 } from "./FooterV2";

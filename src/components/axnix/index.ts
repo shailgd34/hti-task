@@ -1,0 +1,11 @@
+export { BrandMarqueeAx } from "./BrandMarqueeAx";
+export { AboutChallengeAx } from "./AboutChallengeAx";
+export { CoreFeaturesAx } from "./CoreFeaturesAx";
+export { PlatformBentoAx } from "./PlatformBentoAx";
+export { EcosystemDarkAx } from "./EcosystemDarkAx";
+export { HowItWorksAx } from "./HowItWorksAx";
+export { PricingAx } from "./PricingAx";
+export { TeamsGridAx } from "./TeamsGridAx";
+export { FaqAx } from "./FaqAx";
+export { FinalCtaAx } from "./FinalCtaAx";
+export { FooterAx } from "./FooterAx";
